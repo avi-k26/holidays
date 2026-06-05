@@ -1,0 +1,2338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookMyJourney Global Holidays - Premium Travel Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --gold: #f5a623;
+            --light: #f8f9fa;
+            --text: #333;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            color: var(--text);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            padding: 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            background: var(--accent);
+            text-align: center;
+            padding: 6px;
+            font-size: 12px;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .header-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 30px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #f5a623, #e94560);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(229, 69, 96, 0.4);
+        }
+
+        .logo-text h1 {
+            color: white;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .logo-text span {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .header-nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 13px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .header-nav a:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .admin-btn {
+            background: var(--gold) !important;
+            color: var(--primary) !important;
+            font-weight: 700 !important;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f5576c 100%);
+            padding: 60px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .hero h2 {
+            color: white;
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            position: relative;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            color: rgba(255,255,255,0.9);
+            font-size: 16px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        /* Destination Selector */
+        .selector-container {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .destination-select {
+            width: 100%;
+            padding: 18px 50px 18px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 50px;
+            background: white;
+            color: var(--text);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            cursor: pointer;
+            appearance: none;
+            font-weight: 600;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .destination-select:focus {
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3), 0 0 0 3px rgba(255,255,255,0.5);
+        }
+
+        .select-arrow {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            pointer-events: none;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: white;
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        .stat-item {
+            padding: 20px 40px;
+            text-align: center;
+            border-right: 1px solid #eee;
+            flex: 1;
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            text-align: center;
+            padding: 80px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+        }
+
+        .welcome-screen h3 {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .welcome-screen p {
+            color: #666;
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .popular-destinations {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .dest-chip {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-weight: 600;
+        }
+
+        .dest-chip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+        }
+
+        .destination-header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .destination-header::before {
+            content: '';
+            position: absolute;
+            right: -50px;
+            top: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .dest-info h2 {
+            color: white;
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 5px;
+        }
+
+        .dest-info .dest-subtitle {
+            color: var(--gold);
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .dest-info .dest-desc {
+            color: rgba(255,255,255,0.7);
+            margin-top: 10px;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        .dest-badges {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 13px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .badge.highlight {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* Image Gallery */
+        .gallery-section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, var(--accent), transparent);
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: 200px 200px;
+            gap: 15px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .gallery-img {
+            overflow: hidden;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .gallery-img:first-child {
+            grid-row: span 2;
+        }
+
+        .gallery-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-img:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-img .img-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.6));
+            padding: 15px;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-img:hover .img-overlay {
+            opacity: 1;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .info-card.blue::before { background: linear-gradient(to right, #4facfe, #00f2fe); }
+        .info-card.purple::before { background: linear-gradient(to right, #667eea, #764ba2); }
+        .info-card.orange::before { background: linear-gradient(to right, #f5a623, #f27121); }
+        .info-card.red::before { background: linear-gradient(to right, #e94560, #f093fb); }
+        .info-card.green::before { background: linear-gradient(to right, #43e97b, #38f9d7); }
+        .info-card.dark::before { background: linear-gradient(to right, #1a1a2e, #0f3460); }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .card-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card-content ul li {
+            padding: 6px 0;
+            border-bottom: 1px solid #f5f5f5;
+            font-size: 14px;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-content ul li:last-child {
+            border-bottom: none;
+        }
+
+        .card-content ul li::before {
+            content: '▸';
+            color: var(--accent);
+            font-size: 10px;
+        }
+
+        /* Visa Section */
+        .visa-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .visa-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .visa-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .visa-card h4 {
+            font-size: 13px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .visa-card .visa-value {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .visa-card .visa-value.highlight {
+            color: var(--accent);
+        }
+
+        /* Emergency Section */
+        .emergency-section {
+            background: linear-gradient(135deg, #1a1a2e, #0f3460);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .emergency-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .emergency-card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .emergency-card:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .emergency-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .emergency-type {
+            font-size: 11px;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .emergency-number {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        /* Route Section */
+        .route-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .route-timeline {
+            position: relative;
+            padding-left: 30px;
+            margin-top: 20px;
+        }
+
+        .route-timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent), #667eea);
+        }
+
+        .route-step {
+            position: relative;
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            margin-left: 20px;
+        }
+
+        .route-step::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .route-step h4 {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .route-step p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* Authority Section */
+        .authority-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .authority-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .auth-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .auth-info h4 {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .auth-info p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #f5a623 0%, #e94560 50%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '✈';
+            position: absolute;
+            right: 30px;
+            top: 20px;
+            font-size: 80px;
+            opacity: 0.1;
+        }
+
+        .cta-section h3 {
+            color: white;
+            font-size: 30px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .cta-section p {
+            color: rgba(255,255,255,0.9);
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-btn.primary {
+            background: white;
+            color: var(--accent);
+        }
+
+        .cta-btn.secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Admin Panel */
+        .admin-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 9999;
+            overflow-y: auto;
+        }
+
+        .admin-panel {
+            background: white;
+            max-width: 900px;
+            margin: 30px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #1a1a2e, #0f3460);
+            padding: 25px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .admin-header h3 {
+            color: white;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .close-admin {
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-body {
+            padding: 30px;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .admin-tab {
+            padding: 8px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            border: 2px solid #eee;
+            background: white;
+            color: #888;
+            transition: all 0.3s;
+        }
+
+        .admin-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .admin-form-group {
+            margin-bottom: 20px;
+        }
+
+        .admin-form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .admin-form-group input,
+        .admin-form-group textarea,
+        .admin-form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        .admin-form-group input:focus,
+        .admin-form-group textarea:focus,
+        .admin-form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .admin-form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .admin-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .save-btn {
+            background: linear-gradient(135deg, var(--accent), #764ba2);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(233, 69, 96, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a1a2e, #0f3460);
+            color: white;
+            padding: 50px 30px 20px;
+            margin-top: 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-brand h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.6);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .footer-contact {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-contact p {
+            font-size: 12px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 5px;
+        }
+
+        .footer-contact .contact-highlight {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            padding: 5px 0;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 12px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+            color: #1a1a2e;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 10px 30px rgba(67, 233, 123, 0.3);
+            display: none;
+            z-index: 9999;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Loading */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.9);
+            z-index: 8888;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .cards-grid { grid-template-columns: repeat(2, 1fr); }
+            .visa-grid, .emergency-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .authority-card { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .header-main { flex-direction: column; gap: 15px; padding: 15px; }
+            .hero h2 { font-size: 28px; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .image-gallery { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+            .image-gallery .gallery-img:first-child { grid-row: span 1; }
+            .admin-form-grid { grid-template-columns: 1fr; }
+            .stats-bar { flex-wrap: wrap; }
+            .stat-item { flex: 50%; }
+            .destination-header { flex-direction: column; gap: 20px; }
+            .dest-badges { align-items: flex-start; }
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Marquee */
+        .marquee-bar {
+            background: var(--gold);
+            padding: 8px 0;
+            overflow: hidden;
+        }
+
+        .marquee-content {
+            display: flex;
+            animation: marquee 30s linear infinite;
+            white-space: nowrap;
+        }
+
+        .marquee-content span {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            padding: 0 30px;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100vw); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay" style="display:flex">
+    <div class="spinner"></div>
+    <p style="color: var(--primary); font-weight: 700;">Loading Your Travel Experience...</p>
+</div>
+
+<!-- Notification -->
+<div class="notification" id="notification"></div>
+
+<!-- Admin Panel -->
+<div class="admin-overlay" id="adminOverlay">
+    <div class="admin-panel">
+        <div class="admin-header">
+            <h3>⚙️ Admin Control Panel - BookMyJourney</h3>
+            <button class="close-admin" onclick="closeAdmin()">✕</button>
+        </div>
+        <div class="admin-body">
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="switchAdminTab('add')">➕ Add Destination</button>
+                <button class="admin-tab" onclick="switchAdminTab('edit')">✏️ Edit Content</button>
+                <button class="admin-tab" onclick="switchAdminTab('media')">🖼️ Manage Media</button>
+                <button class="admin-tab" onclick="switchAdminTab('settings')">⚙️ Settings</button>
+            </div>
+
+            <div id="tab-add" class="tab-content active">
+                <h4 style="margin-bottom:20px; color:var(--primary)">Add New Destination</h4>
+                <div class="admin-form-group">
+                    <label>Destination Name</label>
+                    <input type="text" placeholder="e.g., Bali - Indonesia" id="newDestName">
+                </div>
+                <div class="admin-form-group">
+                    <label>Country / Region</label>
+                    <input type="text" placeholder="e.g., Southeast Asia" id="newDestRegion">
+                </div>
+                <div class="admin-form-group">
+                    <label>Short Description</label>
+                    <textarea placeholder="Brief description of the destination..." id="newDestDesc"></textarea>
+                </div>
+                <div class="admin-form-group">
+                    <label>Best Time to Visit</label>
+                    <input type="text" placeholder="e.g., November to April" id="newDestBestTime">
+                </div>
+                <div class="admin-form-grid">
+                    <div class="admin-form-group">
+                        <label>Currency</label>
+                        <input type="text" placeholder="e.g., IDR (Indonesian Rupiah)" id="newDestCurrency">
+                    </div>
+                    <div class="admin-form-group">
+                        <label>Language</label>
+                        <input type="text" placeholder="e.g., Bahasa Indonesia" id="newDestLang">
+                    </div>
+                </div>
+                <div class="admin-form-group">
+                    <label>Places to Visit (comma separated)</label>
+                    <textarea placeholder="Uluwatu Temple, Kuta Beach, Ubud Rice Terraces..." id="newDestPlaces"></textarea>
+                </div>
+                <div class="admin-form-group">
+                    <label>Activities (comma separated)</label>
+                    <textarea placeholder="Surfing, Scuba Diving, Hiking, Cultural Tours..." id="newDestActivities"></textarea>
+                </div>
+                <div class="admin-form-group">
+                    <label>Visa Requirements</label>
+                    <textarea placeholder="Visa on Arrival for Indian passport holders, valid for 30 days..." id="newDestVisa"></textarea>
+                </div>
+                <div class="admin-form-group">
+                    <label>Emergency Contacts (JSON format)</label>
+                    <textarea placeholder='{"Police":"110","Ambulance":"118","Tourist Help":"0361-754-599"}' id="newDestEmergency" style="height:60px"></textarea>
+                </div>
+                <div class="admin-form-group">
+                    <label>Authority / Tourism Board Name</label>
+                    <input type="text" placeholder="e.g., Bali Tourism Board" id="newDestAuthority">
+                </div>
+                <div class="admin-form-group">
+                    <label>Authority Office Address</label>
+                    <textarea placeholder="Full office address..." id="newDestAddress" style="height:70px"></textarea>
+                </div>
+                <div class="admin-form-group">
+                    <label>Image URLs (comma separated, min 5)</label>
+                    <textarea placeholder="https://source.unsplash.com/..." id="newDestImages"></textarea>
+                </div>
+                <button class="save-btn" onclick="addNewDestination()">💾 Save Destination</button>
+            </div>
+
+            <div id="tab-edit" class="tab-content">
+                <h4 style="margin-bottom:20px; color:var(--primary)">Edit Existing Content</h4>
+                <div class="admin-form-group">
+                    <label>Select Destination to Edit</label>
+                    <select id="editDestSelect" onchange="loadEditData()">
+                        <option value="">-- Choose Destination --</option>
+                    </select>
+                </div>
+                <div class="admin-form-group">
+                    <label>Update Description</label>
+                    <textarea id="editDestDesc" placeholder="Updated description..."></textarea>
+                </div>
+                <div class="admin-form-group">
+                    <label>Update Places to Visit</label>
+                    <textarea id="editDestPlaces" placeholder="Updated places..."></textarea>
+                </div>
+                <div class="admin-form-group">
+                    <label>Update Activities</label>
+                    <textarea id="editDestActivities" placeholder="Updated activities..."></textarea>
+                </div>
+                <button class="save-btn" onclick="saveEditData()">💾 Update Destination</button>
+            </div>
+
+            <div id="tab-media" class="tab-content">
+                <h4 style="margin-bottom:20px; color:var(--primary)">Manage Media & Images</h4>
+                <div class="admin-form-group">
+                    <label>Select Destination</label>
+                    <select id="mediaDestSelect">
+                        <option value="">-- Choose Destination --</option>
+                    </select>
+                </div>
+                <div class="admin-form-group">
+                    <label>Add Image URLs (one per line)</label>
+                    <textarea style="height:150px" placeholder="https://images.unsplash.com/photo...&#10;https://images.unsplash.com/photo..."></textarea>
+                </div>
+                <div class="admin-form-group">
+                    <label>Upload Local Images (Preview Only)</label>
+                    <input type="file" multiple accept="image/*" style="padding:10px; background:#f8f9fa; border-radius:10px; border: 2px dashed #ddd;">
+                </div>
+                <button class="save-btn" onclick="showNotification('✅ Media updated successfully!')">💾 Save Media</button>
+            </div>
+
+            <div id="tab-settings" class="tab-content">
+                <h4 style="margin-bottom:20px; color:var(--primary)">Dashboard Settings</h4>
+                <div class="admin-form-group">
+                    <label>Company Contact Number</label>
+                    <input type="text" value="+91 70021 45340" id="settingPhone">
+                </div>
+                <div class="admin-form-group">
+                    <label>Company Email</label>
+                    <input type="email" value="info@bookmyjourneyindia.com" id="settingEmail">
+                </div>
+                <div class="admin-form-group">
+                    <label>Office Address</label>
+                    <textarea id="settingAddress">BOOKMYJOURNEY, Betkuchi, Guwahati 781035, India</textarea>
+                </div>
+                <div class="admin-form-group">
+                    <label>Marquee Announcement Text</label>
+                    <input type="text" id="settingMarquee" value="🌟 Special Holiday Packages Available! | ✈️ Customized Tours for All Budgets | 📞 Call: +91 70021 45340 | 🏆 Award Winning Travel Agency">
+                </div>
+                <div class="admin-form-group">
+                    <label>Admin Password (Change)</label>
+                    <input type="password" placeholder="Enter new password" id="settingPassword">
+                </div>
+                <button class="save-btn" onclick="saveSettings()">💾 Save Settings</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Header -->
+<header class="header">
+    <div class="header-top" id="headerTop">
+        🌟 Premium Holiday Experiences | Customized Tours | Best Price Guarantee | Award-Winning Travel Agency Since 2010
+    </div>
+    <div class="header-main">
+        <div class="logo-section">
+            <div class="logo-icon">✈️</div>
+            <div class="logo-text">
+                <h1>BookMyJourney Holidays</h1>
+                <span>Your World. Your Journey. Our Passion.</span>
+            </div>
+        </div>
+        <nav class="header-nav">
+            <a href="#">🏠 Home</a>
+            <a href="#">📦 Packages</a>
+            <a href="#">📞 Contact</a>
+            <a href="#">ℹ️ About</a>
+            <a href="#" class="admin-btn" onclick="openAdmin(); return false;">⚙️ Admin</a>
+        </nav>
+    </div>
+</header>
+
+<!-- Marquee -->
+<div class="marquee-bar">
+    <div class="marquee-content" id="marqueeContent">
+        <span>🌟 Special Holiday Packages Available!</span>
+        <span>✈️ Customized Tours for All Budgets</span>
+        <span>📞 Call: +91 70021 45340</span>
+        <span>🏆 Award Winning Travel Agency</span>
+        <span>🌍 50+ Destinations Covered</span>
+        <span>💎 Luxury to Budget - All Options Available</span>
+        <span>🎯 Expert Travel Consultants</span>
+        <span>🛡️ Safe & Secured Bookings</span>
+    </div>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+    <h2>🌍 Explore Your Dream Destination</h2>
+    <p>Select a destination below to discover everything you need for an unforgettable journey</p>
+    <div class="selector-container">
+        <select class="destination-select" id="destinationSelect" onchange="loadDestination()">
+            <option value="">✈️ Choose Your Dream Destination...</option>
+            <option value="thailand">🇹🇭 Thailand - Land of Smiles</option>
+            <option value="malaysia">🇲🇾 Malaysia - Truly Asia</option>
+            <option value="dubai">🇦🇪 Dubai & Abu Dhabi - UAE</option>
+            <option value="singapore">🇸🇬 Singapore - The Lion City</option>
+            <option value="indonesia">🇮🇩 Indonesia - Bali & Beyond</option>
+            <option value="maldives">🇲🇻 Maldives - Paradise on Earth</option>
+            <option value="hawaii">🌺 Maui - Hawaii, USA</option>
+            <option value="kyoto">🇯🇵 Kyoto - Japan</option>
+            <option value="paris">🇫🇷 Paris - France</option>
+            <option value="rome">🇮🇹 Rome - Italy</option>
+            <option value="newzealand">🇳🇿 New Zealand</option>
+            <option value="switzerland">🇨🇭 Switzerland</option>
+            <option value="swissalps">⛰️ Swiss Alps - Switzerland</option>
+            <option value="banff">🇨🇦 Banff - Canada</option>
+            <option value="russia">🇷🇺 Russia - Moscow & Beyond</option>
+            <option value="europe">🇪🇺 Europe - Multi-Country</option>
+            <option value="philippines">🇵🇭 Philippines - Pearl of the Orient</option>
+            <option value="cambodia">🇰🇭 Cambodia - Kingdom of Wonder</option>
+            <option value="seoul">🇰🇷 Seoul - South Korea</option>
+            <option value="bhutan">🇧🇹 Bhutan - Last Shangri-La</option>
+            <option value="nepal">🇳🇵 Nepal - Roof of the World</option>
+            <option value="turkey">🇹🇷 Turkey - Where East Meets West</option>
+            <option value="greece">🇬🇷 Greece - Cradle of Civilization</option>
+            <option value="egypt">🇪🇬 Egypt - Land of Pharaohs</option>
+            <option value="peru">🇵🇪 Peru - Machu Picchu</option>
+            <option value="morocco">🇲🇦 Morocco - Kingdom of Colors</option>
+        </select>
+        <span class="select-arrow">🔽</span>
+    </div>
+</div>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+    <div class="stat-item">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Destinations</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">25K+</div>
+        <div class="stat-label">Happy Travelers</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">15+</div>
+        <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">4.9★</div>
+        <div class="stat-label">Average Rating</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">200+</div>
+        <div class="stat-label">Tour Packages</div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+    <!-- Welcome Screen -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <div style="font-size:80px; margin-bottom:20px">🌏</div>
+        <h3>Welcome to BookMyJourney Holidays</h3>
+        <p>Your premier travel partner for unforgettable journeys across the globe. Select a destination from the dropdown above to explore detailed travel information, places to visit, routes, activities, and more.</p>
+        <div class="popular-destinations">
+            <button class="dest-chip" onclick="selectDest('thailand')">🇹🇭 Thailand</button>
+            <button class="dest-chip" onclick="selectDest('maldives')">🇲🇻 Maldives</button>
+            <button class="dest-chip" onclick="selectDest('dubai')">🇦🇪 Dubai</button>
+            <button class="dest-chip" onclick="selectDest('paris')">🇫🇷 Paris</button>
+            <button class="dest-chip" onclick="selectDest('singapore')">🇸🇬 Singapore</button>
+            <button class="dest-chip" onclick="selectDest('kyoto')">🇯🇵 Japan</button>
+            <button class="dest-chip" onclick="selectDest('switzerland')">🇨🇭 Switzerland</button>
+            <button class="dest-chip" onclick="selectDest('rome')">🇮🇹 Italy</button>
+            <button class="dest-chip" onclick="selectDest('bali')">🇮🇩 Bali</button>
+            <button class="dest-chip" onclick="selectDest('newzealand')">🇳🇿 New Zealand</button>
+            <button class="dest-chip" onclick="selectDest('nepal')">🇳🇵 Nepal</button>
+            <button class="dest-chip" onclick="selectDest('bhutan')">🇧🇹 Bhutan</button>
+        </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard" id="dashboardContent"></div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <h3>✈️ BookMyJourney Holidays</h3>
+            <p>Your trusted travel partner for over 15 years. We create unforgettable holiday experiences tailored to your dreams and budget. From exotic beaches to majestic mountains, we've got your perfect getaway covered.</p>
+            <div class="footer-contact">
+                <p>For Customized Holiday Packages, Contact:</p>
+                <p class="contact-highlight">📞 BOOKMYJOURNEY INDIA</p>
+                <p style="color:rgba(255,255,255,0.8); font-size:13px;">+91 70021 45340 | +91 87210 78525</p>
+                <p style="color:rgba(255,255,255,0.8); font-size:13px;">bmjguwahati@gmail.com</p>
+                <p style="color:rgba(255,255,255,0.6); font-size:12px; margin-top:5px;">Mon-Sat: 9AM - 8PM IST | 24/7 Emergency Support</p>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#">🏠 Home</a></li>
+                <li><a href="#">📦 Holiday Packages</a></li>
+                <li><a href="#">✈️ Flight Booking</a></li>
+                <li><a href="#">🏨 Hotel Booking</a></li>
+                <li><a href="#">🚢 Cruise Packages</a></li>
+                <li><a href="#">🎫 Visa Services</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Popular Tours</h4>
+            <ul>
+                <li><a href="#" onclick="selectDest('thailand'); return false;">Thailand Tours</a></li>
+                <li><a href="#" onclick="selectDest('maldives'); return false;">Maldives Tours</a></li>
+                <li><a href="#" onclick="selectDest('dubai'); return false;">Dubai Tours</a></li>
+                <li><a href="#" onclick="selectDest('singapore'); return false;">Singapore Tours</a></li>
+                <li><a href="#" onclick="selectDest('switzerland'); return false;">Europe Tours</a></li>
+                <li><a href="#" onclick="selectDest('nepal'); return false;">Himalaya Tours</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="#">📞 24/7 Helpline</a></li>
+                <li><a href="#">💬 Live Chat</a></li>
+                <li><a href="#">📧 Email Us</a></li>
+                <li><a href="#">❓ FAQs</a></li>
+                <li><a href="#">📋 Terms & Conditions</a></li>
+                <li><a href="#">🔒 Privacy Policy</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2016 Bookmyjourney Holidays | All Rights Reserved | Designed with ❤️ for Passionate Travelers</p>
+        <p style="margin-top:5px;">Proudly Indian</p>
+    </div>
+</footer>
+
+<script>
+    // Destination Data
+    const destinationData = {
+        thailand: {
+            name: "Thailand",
+            flag: "🇹🇭",
+            tagline: "Land of Smiles",
+            description: "Thailand enchants visitors with its ornate shrines, vibrant street life, crystal-clear waters, and world-famous cuisine. From the bustling streets of Bangkok to the serene beaches of Phuket and Koh Samui, Thailand offers an unmatched blend of culture, nature, and adventure.",
+            bestTime: "November - February",
+            currency: "Thai Baht (THB)",
+            language: "Thai",
+            capital: "Bangkok",
+            timezone: "UTC+7",
+            images: [
+                "https://images.unsplash.com/photo-1528181304800-259b08848526?w=800&q=80",
+                "https://images.unsplash.com/photo-1506665531195-3566af2b548e?w=400&q=80",
+                "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=400&q=80",
+                "https://images.unsplash.com/photo-1559563362-c667ba5f5480?w=400&q=80",
+                "https://images.unsplash.com/photo-1562602833-0f4ab2fc46e5?w=400&q=80"
+            ],
+            placesToVisit: ["Bangkok - Grand Palace & Wat Pho", "Chiang Mai - Doi Inthanon National Park", "Phuket - Patong Beach & Phi Phi Islands", "Koh Samui - Ang Thong Marine Park", "Ayutthaya - Ancient Historical City", "Pai - Mountain Town", "Krabi - Railay Beach", "Elephant Nature Park, Chiang Rai"],
+            activities: ["Muay Thai Classes", "Thai Cooking Classes", "Elephant Sanctuary Visit", "Island Hopping", "Snorkeling & Scuba Diving", "Temple Tours", "Night Market Shopping", "Tuk-Tuk Rides", "Yoga & Wellness Retreats", "Zip-lining in Chiang Mai"],
+            markets: ["Chatuchak Weekend Market, Bangkok", "Chiang Mai Night Bazaar", "Asiatique The Riverfront", "Maeklong Railway Market", "Patpong Night Market", "Floating Market - Damnoen Saduak", "JJ Green Night Market"],
+            routes: [
+                { city: "Bangkok", duration: "3 Days", desc: "Arrive, explore Grand Palace, Wat Arun, Chatuchak Market, Khao San Road" },
+                { city: "Ayutthaya", duration: "1 Day", desc: "Day trip to ancient temples and ruins, UNESCO World Heritage Site" },
+                { city: "Chiang Mai", duration: "3 Days", desc: "Doi Inthanon, Elephant Nature Park, Night Bazaar, Temples" },
+                { city: "Koh Samui", duration: "2 Days", desc: "Beach relaxation, Ang Thong Marine Park, Waterfall visits" },
+                { city: "Phuket / Phi Phi", duration: "3 Days", desc: "Island hopping, snorkeling, Patong Beach nightlife, Phi Phi Island" }
+            ],
+            authority: {
+                name: "Tourism Authority of Thailand (TAT)",
+                address: "1600 New Phetchaburi Road, Makkasan, Ratchathewi, Bangkok 10400, Thailand",
+                phone: "+66 2 250 5500",
+                website: "www.tourismthailand.org",
+                email: "tatbkk@tat.or.th"
+            },
+            emergency: { Police: "191", Ambulance: "1669", "Tourist Police": "1155", "Fire": "199" },
+            visa: {
+                type: "Visa-on-Arrival / e-Visa",
+                duration: "30 Days",
+                cost: "~₹2,000 (~2000 THB)",
+                requirements: "Valid Passport (6 months validity), Return ticket, Hotel booking, Proof of funds (₹20,000 minimum)",
+                processing: "30 minutes - On Arrival",
+                extension: "Available for 30 more days"
+            }
+        },
+        malaysia: {
+            name: "Malaysia",
+            flag: "🇲🇾",
+            tagline: "Truly Asia",
+            description: "Malaysia is a melting pot of cultures, cuisines, and natural wonders. From the iconic Petronas Twin Towers in Kuala Lumpur to the ancient rainforests of Borneo, vibrant Penang island, and pristine beaches of Langkawi, Malaysia offers incredible diversity.",
+            bestTime: "December - April",
+            currency: "Malaysian Ringgit (MYR)",
+            language: "Bahasa Malaysia, English",
+            capital: "Kuala Lumpur",
+            timezone: "UTC+8",
+            images: [
+                "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=800&q=80",
+                "https://images.unsplash.com/photo-1534008897995-27a23e859048?w=400&q=80",
+                "https://images.unsplash.com/photo-1551966775-a4ddc8df052b?w=400&q=80",
+                "https://images.unsplash.com/photo-1601992783791-258e7afaa77a?w=400&q=80",
+                "https://images.unsplash.com/photo-1580979542597-cde48af1c05a?w=400&q=80"
+            ],
+            placesToVisit: ["Petronas Twin Towers, KL", "Batu Caves, Kuala Lumpur", "Langkawi Island", "Penang Heritage City", "Cameron Highlands", "Kinabalu National Park, Borneo", "Malacca Historic City", "Taman Negara Rainforest", "Genting Highlands"],
+            activities: ["City Tours in KL", "Cable Car at Langkawi", "Temple Visits & Cultural Tours", "Rainforest Trekking", "Island Hopping in Langkawi", "Snorkeling & Diving", "Food Tours in Penang", "White-water Rafting", "Tea Plantation Visit, Cameron", "Night Safari, KL"],
+            markets: ["Central Market, KL", "Jonker Street Night Market, Malacca", "Chow Kit Market, KL", "Pasar Malam (Night Markets)", "Little India, Brickfields KL", "Gurney Drive Hawker Centre, Penang", "Publika Shopping Gallery"],
+            routes: [
+                { city: "Kuala Lumpur", duration: "3 Days", desc: "Petronas Towers, Batu Caves, Central Market, KLCC, food tours" },
+                { city: "Penang", duration: "2 Days", desc: "Georgetown Heritage, street art, hawker food, Kek Lok Si Temple" },
+                { city: "Cameron Highlands", duration: "1 Day", desc: "Tea plantations, strawberry farms, jungle trekking" },
+                { city: "Langkawi", duration: "3 Days", desc: "Island hopping, cable car, mangrove tours, duty-free shopping" }
+            ],
+            authority: {
+                name: "Tourism Malaysia (Ministry of Tourism, Arts and Culture)",
+                address: "No. 2, Tower 1, Jalan P5/6, Precinct 5, 62200 Putrajaya, Malaysia",
+                phone: "+60 3 8891 8000",
+                website: "www.tourism.gov.my",
+                email: "enquiries@tourism.gov.my"
+            },
+            emergency: { Police: "999", Ambulance: "999", "Tourist Hotline": "1300-88-5050", "Fire": "994" },
+            visa: {
+                type: "Visa Free for Indians",
+                duration: "30 Days",
+                cost: "FREE",
+                requirements: "Valid Passport (6 months), Return Ticket, Hotel Booking, Sufficient Funds",
+                processing: "No Visa Required",
+                extension: "Can extend at Immigration Dept."
+            }
+        },
+        dubai: {
+            name: "Dubai & Abu Dhabi",
+            flag: "🇦🇪",
+            tagline: "Where Dreams Come True",
+            description: "Dubai and Abu Dhabi represent the pinnacle of modern luxury and grandeur. From the world's tallest building to man-made islands, gold souks to world-class malls, and pristine desert safaris to thrilling adventures - the UAE offers an unparalleled experience.",
+            bestTime: "November - April",
+            currency: "UAE Dirham (AED)",
+            language: "Arabic, English widely spoken",
+            capital: "Abu Dhabi",
+            timezone: "UTC+4",
+            images: [
+                "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80",
+                "https://images.unsplash.com/photo-1582672060674-bc2bd808a8a4?w=400&q=80",
+                "https://images.unsplash.com/photo-1518684079-3c830dcef090?w=400&q=80",
+                "https://images.unsplash.com/photo-1547366011-a01e96e5f43c?w=400&q=80",
+                "https://images.unsplash.com/photo-1526495124232-a04e1849168c?w=400&q=80"
+            ],
+            placesToVisit: ["Burj Khalifa - World's Tallest Building", "Palm Jumeirah", "Dubai Mall & Dubai Fountain", "Burj Al Arab", "Sheikh Zayed Grand Mosque, Abu Dhabi", "Dubai Frame", "Dubai Creek & Old Souk", "Louvre Abu Dhabi", "Ferrari World, Abu Dhabi", "Desert Safari - Dubai"],
+            activities: ["Desert Safari with Camel Ride", "Skydiving over Palm Jumeirah", "Dhow Cruise Dinner", "Ski Dubai (Indoor Skiing)", "Dubai Marina Yacht Tour", "Hot Air Balloon Ride", "Water Parks (Atlantis)", "Gold & Spice Souk Visit", "Ferrari World Adventures", "Helicopter City Tours"],
+            markets: ["Gold Souk, Deira Dubai", "Spice Souk, Dubai", "Dubai Mall (World's Largest)", "Mall of Emirates", "Global Village Dubai", "Ibn Battuta Mall", "City Walk Dubai", "Souk Madinat Jumeirah"],
+            routes: [
+                { city: "Dubai - Old City", duration: "2 Days", desc: "Gold Souk, Spice Souk, Dubai Creek, Al Fahidi Fort, Dubai Frame" },
+                { city: "Dubai - Modern", duration: "2 Days", desc: "Burj Khalifa, Dubai Mall, Palm Jumeirah, Marina Walk, JBR Beach" },
+                { city: "Desert Safari", duration: "1 Day", desc: "Dune bashing, camel riding, sandboarding, Bedouin camp dinner" },
+                { city: "Abu Dhabi", duration: "2 Days", desc: "Sheikh Zayed Mosque, Ferrari World, Louvre, Yas Island" }
+            ],
+            authority: {
+                name: "Dubai Department of Tourism & Commerce Marketing (Dubai Tourism)",
+                address: "Al Habtoor Business Tower, Sheikh Zayed Road, Dubai, UAE",
+                phone: "+971 4 223 0000",
+                website: "www.visitdubai.com",
+                email: "info@dubaitourism.ae"
+            },
+            emergency: { Police: "999", Ambulance: "998", "Tourist Police": "+971 4 229 2222", "Fire": "997" },
+            visa: {
+                type: "Visa Required (e-Visa)",
+                duration: "30 Days (Single Entry) / 60 Days",
+                cost: "~₹6,000 - ₹10,000",
+                requirements: "Valid Passport, Photos, Bank Statement, Hotel Booking, Return Ticket",
+                processing: "3-5 Business Days",
+                extension: "Can extend by 30 days inside UAE"
+            }
+        },
+        singapore: {
+            name: "Singapore",
+            flag: "🇸🇬",
+            tagline: "The Lion City",
+            description: "Singapore is a futuristic city-state where gleaming skyscrapers coexist with lush tropical gardens. Renowned for being Asia's cleanest city, Singapore offers world-class attractions like Gardens by the Bay, Universal Studios, Sentosa Island, and an incredible culinary scene.",
+            bestTime: "February - April",
+            currency: "Singapore Dollar (SGD)",
+            language: "English, Mandarin, Malay, Tamil",
+            capital: "Singapore",
+            timezone: "UTC+8",
+            images: [
+                "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=800&q=80",
+                "https://images.unsplash.com/photo-1570997948571-2500b46c62d4?w=400&q=80",
+                "https://images.unsplash.com/photo-1508964942454-1a56651d54ac?w=400&q=80",
+                "https://images.unsplash.com/photo-1467800428564-9ae0a3a60673?w=400&q=80",
+                "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&q=80"
+            ],
+            placesToVisit: ["Marina Bay Sands & Infinity Pool", "Gardens by the Bay & Supertrees", "Sentosa Island", "Universal Studios Singapore", "Merlion Park", "Chinatown & Little India", "Clarke Quay", "Singapore Zoo & Night Safari", "Orchard Road Shopping Belt", "Jurong Bird Park"],
+            activities: ["Universal Studios Rides", "Sentosa Island Cable Car", "Singapore Night Safari", "Laser Show at Marina Bay", "S.E.A. Aquarium Visit", "Bumboat Ride on Singapore River", "Trishaw Ride in Chinatown", "AJ Hackett Bungy Jump", "Cycling at Pulau Ubin", "Singapore Zoo Half-Day Tour"],
+            markets: ["Chinatown Night Market", "Bugis Street Market", "Little India Arcade", "Tekka Market", "Holland Village Market", "Pasar Bella at Suntec City", "Singapore Changi Airport Shops"],
+            routes: [
+                { city: "Central Singapore", duration: "2 Days", desc: "Marina Bay, Merlion, Gardens by the Bay, Singapore Flyer, Orchard Road" },
+                { city: "Sentosa Island", duration: "1 Day", desc: "Universal Studios, Beach, Cable Car, Adventure Cove Waterpark" },
+                { city: "Culture Trail", duration: "1 Day", desc: "Chinatown, Little India, Arab Street, Bugis, Clarke Quay" },
+                { city: "Nature & Wildlife", duration: "1 Day", desc: "Singapore Zoo, Night Safari, Jurong Bird Park, Botanic Gardens" }
+            ],
+            authority: {
+                name: "Singapore Tourism Board (STB)",
+                address: "Tourism Court, 1 Orchard Spring Lane, Singapore 247729",
+                phone: "+65 6736 6622",
+                website: "www.visitsingapore.com",
+                email: "stb_feedback@stb.gov.sg"
+            },
+            emergency: { Police: "999", Ambulance: "995", "Tourist Hotline": "1800-736-2000", "Fire": "995" },
+            visa: {
+                type: "Visa Required (Singapore Tourist Visa)",
+                duration: "30 Days",
+                cost: "~₹2,500 (SGD 30)",
+                requirements: "Valid Passport, 2 Photos, Bank Statements, Return Ticket, Hotel Booking, Sponsorship if needed",
+                processing: "3-5 Working Days",
+                extension: "Can apply for extension at ICA"
+            }
+        },
+        maldives: {
+            name: "Maldives",
+            flag: "🇲🇻",
+            tagline: "Paradise on Earth",
+            description: "The Maldives is a tropical paradise of pristine white sand beaches, crystal-clear turquoise lagoons, and vibrant coral reefs. With overwater bungalows, world-class diving, and breathtaking sunsets, the Maldives is the ultimate romantic and luxury destination.",
+            bestTime: "November - April",
+            currency: "Maldivian Rufiyaa (MVR) / USD accepted",
+            language: "Dhivehi, English",
+            capital: "Malé",
+            timezone: "UTC+5",
+            images: [
+                "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=800&q=80",
+                "https://images.unsplash.com/photo-1540202404-a2f29016b523?w=400&q=80",
+                "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80",
+                "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?w=400&q=80",
+                "https://images.unsplash.com/photo-1602002418082-a4443978a837?w=400&q=80"
+            ],
+            placesToVisit: ["Malé - Capital City & Old Friday Mosque", "Hulhumalé Beach", "Baa Atoll - UNESCO Biosphere Reserve", "Vaadhoo Island - Sea of Stars", "Banana Reef - Snorkeling Spot", "Thinadhoo Island", "Fihalhohi Island Resort", "North Malé Atoll", "Maafushi Island (Budget Travel)", "Kuramathi Island"],
+            activities: ["Snorkeling with Whale Sharks", "Scuba Diving at Coral Reefs", "Sunset Dolphin Cruise", "Underwater Restaurant Dining", "Seaplane Tour over Atolls", "Jet Skiing & Parasailing", "Bioluminescent Beach Walk", "Deep Sea Fishing", "Island Hopping Tours", "Spa & Wellness Retreats"],
+            markets: ["Local Market, Malé (Fish & Vegetable Market)", "STO People's Choice, Malé", "Boduthakurufaanu Magu Shopping Street", "Paradise Island Resort Boutiques"],
+            routes: [
+                { city: "Malé", duration: "1 Day", desc: "Arrive, explore Old Friday Mosque, Fish Market, Malé local culture" },
+                { city: "North Malé Atoll", duration: "2 Days", desc: "Luxury resort stay, snorkeling, diving, water sports, sunset cruises" },
+                { city: "Baa Atoll", duration: "2 Days", desc: "UNESCO Reserve, manta ray snorkeling, whale shark encounters" },
+                { city: "Maafushi", duration: "2 Days", desc: "Budget island, water sports, local experience, day trips" }
+            ],
+            authority: {
+                name: "Maldives Tourism Authority (MATATO)",
+                address: "H. Aage, 12th Floor, Boduthakurufaanu Magu, Malé 20094, Maldives",
+                phone: "+960 332 3224",
+                website: "www.tourism.gov.mv",
+                email: "info@tourism.gov.mv"
+            },
+            emergency: { Police: "119", Ambulance: "102", "Coast Guard": "191", "Tourist Helpline": "+960 332 2802" },
+            visa: {
+                type: "Free Visa on Arrival",
+                duration: "30 Days",
+                cost: "FREE",
+                requirements: "Valid Passport, Return Ticket, Hotel Booking (Resort/Guesthouse), Sufficient Funds",
+                processing: "On Arrival - 5 Minutes",
+                extension: "Extendable up to 90 days total"
+            }
+        },
+        hawaii: {
+            name: "Maui - Hawaii",
+            flag: "🌺",
+            tagline: "Aloha Paradise",
+            description: "Maui, the Valley Isle, is Hawaii's second-largest island and arguably its most spectacular. With the dormant Haleakalā volcano, legendary Road to Hana, world-famous surfing beaches, and lush rainforests, Maui offers a uniquely American paradise experience.",
+            bestTime: "April - June, September - November",
+            currency: "US Dollar (USD)",
+            language: "English, Hawaiian",
+            capital: "Wailuku",
+            timezone: "UTC-10 (HST)",
+            images: [
+                "https://images.unsplash.com/photo-1542848284-8afa78a08ccb?w=800&q=80",
+                "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80",
+                "https://images.unsplash.com/photo-1560246341-e0f9f15fb28a?w=400&q=80",
+                "https://images.unsplash.com/photo-1551632811-561732d1e306?w=400&q=80",
+                "https://images.unsplash.com/photo-1530549387789-4c1017266635?w=400&q=80"
+            ],
+            placesToVisit: ["Haleakalā National Park", "Road to Hana", "Ka'anapali Beach", "Molokini Crater", "Lahaina Historic Town", "Iao Valley State Monument", "Waianapanapa Black Sand Beach", "Hana Highway Waterfalls", "Ali'i Lavender Farm", "Whale Watching (Seasonal Dec-May)"],
+            activities: ["Sunrise at Haleakalā Volcano", "Snorkeling at Molokini", "Surfing at Ho'okipa Beach", "Road to Hana Drive", "Whale Watching Cruises", "Helicopter Tours over Maui", "Luau Cultural Experience", "Zip-lining in Upcountry Maui", "Kayaking & Paddleboarding", "Parasailing over Ka'anapali"],
+            markets: ["Maui Swap Meet, Kahului", "Napili Farmers Market", "Upcountry Farmers Market", "Lahaina Town Shopping", "Ka'anapali Beach Resort Shops", "Makawao Shops (Upcountry)"],
+            routes: [
+                { city: "Kahului (Arrival)", duration: "1 Day", desc: "Arrive, explore Maui Arts Center, local beaches, sunset" },
+                { city: "West Maui", duration: "2 Days", desc: "Ka'anapali Beach, Lahaina, whale watching, luau experience" },
+                { city: "Haleakalā", duration: "1 Day", desc: "Pre-dawn drive, crater sunrise, stargazing at night" },
+                { city: "Road to Hana", duration: "1 Day", desc: "Famous scenic coastal drive with waterfalls, pools, and beaches" },
+                { city: "South Maui", duration: "2 Days", desc: "Kihei beaches, Molokini snorkeling, Wailea resorts" }
+            ],
+            authority: {
+                name: "Maui Visitors and Convention Bureau (MVCB)",
+                address: "1727 Wili Pa Loop, Wailuku, Maui, Hawaii 96793, USA",
+                phone: "+1 808-244-3530",
+                website: "www.gohawaii.com/maui",
+                email: "info@mvcb.com"
+            },
+            emergency: { Police: "911", Ambulance: "911", "Coast Guard": "+1 808-842-2600", "Poison Control": "1-800-222-1222" },
+            visa: {
+                type: "US Tourist Visa (B-2) / ESTA not applicable for Indians",
+                duration: "Up to 6 Months",
+                cost: "~₹13,000 (USD 160 application fee)",
+                requirements: "Valid Passport, DS-160 Form, Bank Statements, ITR, Property Documents, Strong ties to home country",
+                processing: "15-60 Days (Interview required)",
+                extension: "Can file Form I-539 to extend"
+            }
+        },
+        kyoto: {
+            name: "Kyoto - Japan",
+            flag: "🇯🇵",
+            tagline: "Land of the Rising Sun",
+            description: "Kyoto is Japan's cultural heartland, home to thousands of temples, geisha districts, bamboo groves, and traditional tea houses. As Japan's ancient imperial capital for over a millennium, Kyoto preserves the very essence of classical Japanese culture and refinement.",
+            bestTime: "March-May (Cherry Blossom), October-November (Fall Foliage)",
+            currency: "Japanese Yen (JPY)",
+            language: "Japanese",
+            capital: "Tokyo (National) / Kyoto (Region)",
+            timezone: "UTC+9",
+            images: [
+                "https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?w=800&q=80",
+                "https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?w=400&q=80",
+                "https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=400&q=80",
+                "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=400&q=80",
+                "https://images.unsplash.com/photo-1480796927426-f609979314bd?w=400&q=80"
+            ],
+            placesToVisit: ["Fushimi Inari-taisha Shrine (10,000 Torii Gates)", "Arashiyama Bamboo Grove", "Kinkaku-ji (Golden Pavilion)", "Gion Geisha District", "Nijo Castle", "Philosopher's Path", "Nishiki Market", "Kiyomizu-dera Temple", "Ryoan-ji Rock Garden", "Nara Deer Park (Day Trip)"],
+            activities: ["Tea Ceremony Experience", "Geisha & Maiko Spotting in Gion", "Kimono Wearing & Photoshoot", "Bamboo Grove Walk at Sunrise", "Zen Meditation at Temple", "Sushi Making Class", "Bullet Train (Shinkansen) Ride", "Sake Tasting in Fushimi", "Noh Theater Performance", "Cycling the Ancient Capital"],
+            markets: ["Nishiki Market (Kyoto's Kitchen)", "Flea Market at Toji Temple (Monthly)", "Kyoto Station Underground Mall", "Gion Shopping Streets", "Arashiyama Market Stalls"],
+            routes: [
+                { city: "Tokyo (Arrival)", duration: "2 Days", desc: "Arrive Tokyo, Shibuya, Senso-ji Temple, Shinjuku, then Shinkansen to Kyoto" },
+                { city: "Kyoto", duration: "4 Days", desc: "Fushimi Inari, Golden Pavilion, Gion, Arashiyama, Philosopher's Path" },
+                { city: "Nara", duration: "1 Day", desc: "Day trip: Todai-ji Temple, Sacred Deer Park, Kasuga Shrine" },
+                { city: "Osaka", duration: "2 Days", desc: "Osaka Castle, Dotonbori, street food, Umeda Sky Building" }
+            ],
+            authority: {
+                name: "Kyoto City Tourism Association / Japan National Tourism Organization (JNTO)",
+                address: "Kyoto Tourism Association: 120 Higashi-Shiokoji-cho, Shimogyo, Kyoto 600-8216",
+                phone: "+81 75-343-6655 (Kyoto Tourist Info)",
+                website: "www.kyoto.travel | www.japan.travel",
+                email: "info@jnto.go.jp"
+            },
+            emergency: { Police: "110", Ambulance: "119", "Tourist Help": "075-752-0078", "Fire": "119" },
+            visa: {
+                type: "Japan Tourist Visa",
+                duration: "15 or 30 Days",
+                cost: "~₹500 (processing fee)",
+                requirements: "Valid Passport, Application Form, Photo, Bank Statements (last 6 months), ITR, Hotel Booking, Return Ticket",
+                processing: "5-7 Business Days",
+                extension: "Generally not extendable; plan accordingly"
+            }
+        },
+        paris: {
+            name: "Paris - France",
+            flag: "🇫🇷",
+            tagline: "City of Love & Lights",
+            description: "Paris, the City of Light, is the epitome of romance, art, fashion, and gastronomy. From the iconic Eiffel Tower and world-renowned Louvre Museum to charming Montmartre cafés and the majestic Palace of Versailles, Paris captivates the hearts of all who visit.",
+            bestTime: "April - June, September - October",
+            currency: "Euro (EUR)",
+            language: "French",
+            capital: "Paris",
+            timezone: "UTC+1 (CET)",
+            images: [
+                "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80",
+                "https://images.unsplash.com/photo-1568168154553-f50c1a08a1e0?w=400&q=80",
+                "https://images.unsplash.com/photo-1543349689-9a4d426bee8e?w=400&q=80",
+                "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?w=400&q=80",
+                "https://images.unsplash.com/photo-1555993539-1732b0258235?w=400&q=80"
+            ],
+            placesToVisit: ["Eiffel Tower - Iconic Symbol", "Louvre Museum (Mona Lisa)", "Notre-Dame Cathedral", "Palace of Versailles", "Sacré-Cœur Basilica, Montmartre", "Musée d'Orsay", "Arc de Triomphe & Champs-Élysées", "Sainte-Chapelle", "Centre Pompidou", "Disneyland Paris"],
+            activities: ["Eiffel Tower Visit (Day & Night)", "Seine River Cruise", "Louvre Museum Half-Day Tour", "French Cooking Class", "Wine & Cheese Tasting", "Bicycle Tour of Paris", "Cabaret at Moulin Rouge", "Day Trip to Versailles", "Fashion Shopping at Champs-Élysées", "Catacombs of Paris Tour"],
+            markets: ["Marché d'Aligre (Fresh Market)", "Rue Mouffetard Market", "Marché des Enfants Rouges", "Puces de Saint-Ouen (Flea Market)", "Marché Bastille", "Le Bon Marché (Department Store)", "Galeries Lafayette"],
+            routes: [
+                { city: "Paris - Central", duration: "3 Days", desc: "Eiffel Tower, Louvre, Notre-Dame, Seine Cruise, Arc de Triomphe" },
+                { city: "Montmartre & Art", duration: "1 Day", desc: "Sacré-Cœur, artists' district, bohemian cafés, Moulin Rouge" },
+                { city: "Versailles", duration: "1 Day", desc: "Day trip to Palace of Versailles, Hall of Mirrors, Royal Gardens" },
+                { city: "Modern Paris", duration: "1 Day", desc: "Centre Pompidou, Marais District, Le Marais shopping, Jewish Quarter" }
+            ],
+            authority: {
+                name: "Paris Tourism & Convention Office (OTCP)",
+                address: "29 rue de Rivoli, 75004 Paris, France",
+                phone: "+33 1 49 52 53 54",
+                website: "www.parisinfo.com",
+                email: "info@parisinfo.com"
+            },
+            emergency: { Police: "17", Ambulance: "15 (SAMU)", "Fire": "18", "European Emergency": "112" },
+            visa: {
+                type: "Schengen Visa (Type C)",
+                duration: "Up to 90 Days in 180-day period",
+                cost: "~₹7,000 (€80)",
+                requirements: "Valid Passport, 2 Photos, Bank Statements, ITR, Travel Insurance, Hotel Booking, Return Ticket, Cover Letter",
+                processing: "15 Working Days",
+                extension: "Must exit Schengen zone"
+            }
+        },
+        rome: {
+            name: "Rome - Italy",
+            flag: "🇮🇹",
+            tagline: "The Eternal City",
+            description: "Rome, the Eternal City, is an open-air museum where ancient history breathes at every corner. From the majestic Colosseum and Roman Forum to the Vatican's Sistine Chapel and Michelangelo's masterpieces, Rome offers an unparalleled journey through 3,000 years of history.",
+            bestTime: "April - June, September - October",
+            currency: "Euro (EUR)",
+            language: "Italian",
+            capital: "Rome",
+            timezone: "UTC+1 (CET)",
+            images: [
+                "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800&q=80",
+                "https://images.unsplash.com/photo-1525874684015-58379d421a52?w=400&q=80",
+                "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=400&q=80",
+                "https://images.unsplash.com/photo-1534445967719-8ae7b972b1a5?w=400&q=80",
+                "https://images.unsplash.com/photo-1515542622106-078bda21b6de?w=400&q=80"
+            ],
+            placesToVisit: ["The Colosseum & Roman Forum", "Vatican City & St. Peter's Basilica", "Sistine Chapel", "Trevi Fountain (Toss a Coin!)", "Pantheon", "Piazza Navona", "Spanish Steps", "Borghese Gallery", "Castel Sant'Angelo", "Appian Way (Via Appia)"],
+            activities: ["Colosseum Skip-the-Line Tour", "Vatican Museums & Sistine Chapel", "Food Tour in Trastevere", "Pasta & Pizza Making Class", "Roman Forum Walk", "Gelato & Coffee Culture", "Day Trip to Pompeii", "Evening Stroll at Piazza Navona", "Catacombs Underground Tour", "Gladiator School Experience"],
+            markets: ["Campo de' Fiori Market", "Porta Portese Flea Market", "Testaccio Market", "Via del Corso Shopping", "Via Condotti (Luxury Brands)", "Mercato Trionfale"],
+            routes: [
+                { city: "Ancient Rome", duration: "2 Days", desc: "Colosseum, Roman Forum, Palatine Hill, Circus Maximus, Appian Way" },
+                { city: "Vatican City", duration: "1 Day", desc: "Vatican Museums, Sistine Chapel, St. Peter's Basilica & Square" },
+                { city: "Baroque Rome", duration: "1 Day", desc: "Trevi Fountain, Spanish Steps, Pantheon, Piazza Navona, Trastevere" },
+                { city: "Day Trips", duration: "1 Day", desc: "Pompeii & Herculaneum, or Tivoli's Villa d'Este, or Ostia Antica" }
+            ],
+            authority: {
+                name: "Rome Tourism Authority (ENIT - Italian National Tourism Agency)",
+                address: "Via Marghera 2, 00185 Rome, Italy",
+                phone: "+39 06 49711",
+                website: "www.rome.info | www.italia.it",
+                email: "sedecentrale@enit.it"
+            },
+            emergency: { Police: "113", Ambulance: "118", "Carabinieri": "112", "Fire": "115" },
+            visa: {
+                type: "Schengen Visa (Type C)",
+                duration: "Up to 90 Days",
+                cost: "~₹7,000 (€80)",
+                requirements: "Valid Passport, Application Form, 2 Photos, Bank Statements (6 months), Travel Insurance, Return Ticket",
+                processing: "15 Working Days",
+                extension: "Not typically extendable"
+            }
+        },
+        switzerland: {
+            name: "Switzerland",
+            flag: "🇨🇭",
+            tagline: "Heart of Europe",
+            description: "Switzerland is a dreamland of snow-capped Alpine peaks, pristine glacial lakes, charming medieval cities, and legendary precision. From the cosmopolitan cities of Zurich and Geneva to the fairy-tale town of Interlaken and the majestic Jungfrau, Switzerland is pure magic.",
+            bestTime: "June - September (Summer), December - March (Winter Sports)",
+            currency: "Swiss Franc (CHF)",
+            language: "German, French, Italian, Romansh",
+            capital: "Bern",
+            timezone: "UTC+1 (CET)",
+            images: [
+                "https://images.unsplash.com/photo-1580137189272-c9379f8864fd?w=800&q=80",
+                "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80",
+                "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?w=400&q=80",
+                "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400&q=80",
+                "https://images.unsplash.com/photo-1521405924368-64c5b84bec60?w=400&q=80"
+            ],
+            placesToVisit: ["Jungfraujoch - Top of Europe", "Interlaken Adventure Hub", "Lake Lucerne & Mt. Pilatus", "Matterhorn, Zermatt", "Lake Geneva & Chateau Chillon", "Rhine Falls, Schaffhausen", "Zurich Old Town", "Grindelwald & First Cliff Walk", "Bernese Oberland Region", "Montreux Lakeside"],
+            activities: ["Skiing & Snowboarding (Winter)", "Paragliding over Interlaken", "Jungfraujoch Train Journey", "Lake Cruise (Lucerne/Geneva)", "Hiking the Swiss Alps", "Swiss Chocolate Factory Tour", "Cheese Fondue Experience", "Canyoning in Interlaken", "Mount Titlis Cable Car", "Glacier Express Rail Journey"],
+            markets: ["Zurich Bürkliplatz Market", "Geneva Plainpalais Flea Market", "Bern Onion Market (Zibelemärit)", "Lucerne Christmas Market", "Interlaken Höheweg Shopping"],
+            routes: [
+                { city: "Zurich", duration: "2 Days", desc: "Old Town, Lake Zurich, Swiss National Museum, Uetliberg panorama" },
+                { city: "Lucerne", duration: "2 Days", desc: "Chapel Bridge, Mount Pilatus, Lake Lucerne Cruise, Lion Monument" },
+                { city: "Interlaken", duration: "2 Days", desc: "Jungfraujoch, paragliding, First Cliff Walk, Grindelwald" },
+                { city: "Zermatt", duration: "2 Days", desc: "Matterhorn views, Glacier Paradise, skiing/hiking, car-free town" },
+                { city: "Geneva", duration: "1 Day", desc: "Lake Geneva, Jet d'Eau, CERN, Old Town, Chateau Chillon" }
+            ],
+            authority: {
+                name: "Switzerland Tourism (MySwitzerland.com)",
+                address: "Tödistrasse 7, 8002 Zurich, Switzerland",
+                phone: "+41 800 100 200 30",
+                website: "www.myswitzerland.com",
+                email: "info@switzerland.com"
+            },
+            emergency: { Police: "117", Ambulance: "144", "Fire": "118", "Alps Rescue": "1414" },
+            visa: {
+                type: "Schengen Visa (Type C)",
+                duration: "Up to 90 Days",
+                cost: "~₹7,000 (€80)",
+                requirements: "Valid Passport, Bank Statements, Travel Insurance (min €30,000), ITR, Hotel Booking",
+                processing: "15 Working Days (Apply via Swiss Embassy)",
+                extension: "Must exit Schengen zone"
+            }
+        },
+        nepal: {
+            name: "Nepal",
+            flag: "🇳🇵",
+            tagline: "Roof of the World",
+            description: "Nepal is the ultimate destination for trekkers, mountaineers, and spiritual seekers. Home to 8 of the world's 14 highest peaks including Mount Everest, Nepal also offers ancient Hindu and Buddhist temples, wildlife safaris in Chitwan, and the breathtaking Pokhara valley.",
+            bestTime: "October - November, March - May",
+            currency: "Nepalese Rupee (NPR)",
+            language: "Nepali, English (tourist areas)",
+            capital: "Kathmandu",
+            timezone: "UTC+5:45",
+            images: [
+                "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
+                "https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=400&q=80",
+                "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=400&q=80",
+                "https://images.unsplash.com/photo-1585016495481-8c1db76d7c56?w=400&q=80",
+                "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400&q=80"
+            ],
+            placesToVisit: ["Everest Base Camp Trek", "Kathmandu Durbar Square", "Pashupatinath Temple", "Boudhanath Stupa", "Pokhara - Phewa Lake & Sarangkot", "Annapurna Circuit Trek", "Chitwan National Park", "Lumbini - Birthplace of Buddha", "Poon Hill Sunrise Trek", "Nagarkot - Mountain Views"],
+            activities: ["Everest Base Camp Trekking", "Bungee Jumping, Bhote Koshi", "Paragliding over Pokhara", "White-water Rafting, Trishuli River", "Jungle Safari in Chitwan", "Elephant Rides (Responsible)", "Mountain Flight (Everest)", "Yoga & Meditation Retreats", "Cultural Tours in Kathmandu Valley", "Zip-lining in Pokhara"],
+            markets: ["Thamel Market, Kathmandu", "Asan Bazaar, Kathmandu", "Boudha Market", "Pokhara Lakeside Market", "Newroad Market, Kathmandu"],
+            routes: [
+                { city: "Kathmandu", duration: "3 Days", desc: "Pashupatinath, Boudhanath, Durbar Square, Swayambhunath (Monkey Temple)" },
+                { city: "Nagarkot / Dhulikhel", duration: "1 Day", desc: "Mountain sunrise views, peaceful retreat, Himalayan panorama" },
+                { city: "Pokhara", duration: "3 Days", desc: "Phewa Lake, Sarangkot sunrise, paragliding, Davis Falls, Peace Stupa" },
+                { city: "Chitwan", duration: "2 Days", desc: "Jungle safari, rhino spotting, elephant interaction, bird watching" }
+            ],
+            authority: {
+                name: "Nepal Tourism Board (NTB)",
+                address: "Tourist Service Centre, Bhrikuti Mandap, PO Box 11018, Kathmandu, Nepal",
+                phone: "+977-1-4256909 / 4256229",
+                website: "www.welcomenepal.com",
+                email: "info@ntb.org.np"
+            },
+            emergency: { Police: "100", Ambulance: "102", "Tourist Police": "01-4247041", "Rescue": "01-4257777" },
+            visa: {
+                type: "Visa on Arrival / e-Visa",
+                duration: "15 / 30 / 90 Days",
+                cost: "15 days: USD 30 | 30 days: USD 50 | 90 days: USD 125",
+                requirements: "Valid Passport, Passport photo, Payment (USD/card), Return ticket recommended",
+                processing: "On Arrival - 20-30 minutes",
+                extension: "Available at Department of Immigration, Kathmandu"
+            }
+        },
+        bhutan: {
+            name: "Bhutan",
+            flag: "🇧🇹",
+            tagline: "Last Shangri-La",
+            description: "Bhutan, the Land of the Thunder Dragon, is a Himalayan kingdom famous for its pristine environment, ancient Buddhist monasteries, and unique philosophy of Gross National Happiness. With limited tourism and stunning landscapes, Bhutan offers a truly exclusive travel experience.",
+            bestTime: "March - May, September - November",
+            currency: "Bhutanese Ngultrum (BTN) = Indian Rupee",
+            language: "Dzongkha, English",
+            capital: "Thimphu",
+            timezone: "UTC+6",
+            images: [
+                "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800&q=80",
+                "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80",
+                "https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?w=400&q=80",
+                "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400&q=80",
+                "https://images.unsplash.com/photo-1599831013079-1a6423bfb7b5?w=400&q=80"
+            ],
+            placesToVisit: ["Paro Taktsang (Tiger's Nest Monastery)", "Punakha Dzong", "Thimphu - Capital City & Buddha Dordenma", "Dochula Pass (108 Chortens)", "Rinpung Dzong, Paro", "Haa Valley", "Phobjikha Valley (Black-Necked Cranes)", "Trongsa Dzong", "Gangtey Monastery", "National Memorial Chorten"],
+            activities: ["Tiger's Nest Monastery Hike", "Archery (National Sport) Experience", "Bhutanese Textile Weaving Class", "Snowman Trek (Advanced)", "White-water Rafting (Mo Chhu River)", "Bhutan Cultural Festival (Tshechu)", "Mountain Biking in Paro Valley", "Bird Watching (Phobjikha)", "Meditation at Monasteries", "Hot Stone Bath (Traditional)"],
+            markets: ["Thimphu Weekend Market", "Changlimithang Archery Ground Area", "Centenary Farmers' Market, Thimphu", "Paro Traditional Craft Market", "Wangduephodrang Local Market"],
+            routes: [
+                { city: "Paro", duration: "2 Days", desc: "Rinpung Dzong, Tiger's Nest Monastery hike, National Museum" },
+                { city: "Thimphu", duration: "2 Days", desc: "Buddha statue, Tashichho Dzong, Memorial Chorten, Thimphu Market" },
+                { city: "Punakha", duration: "2 Days", desc: "Punakha Dzong, Dochula Pass, Fertility Temple, village walks" },
+                { city: "Phobjikha Valley", duration: "1 Day", desc: "Black-necked crane sanctuary, Gangtey Monastery, nature walks" }
+            ],
+            authority: {
+                name: "Tourism Council of Bhutan (TCB)",
+                address: "P.O. Box 126, Thimphu, Bhutan",
+                phone: "+975-2-323251 / 323252",
+                website: "www.tourism.gov.bt",
+                email: "tcb@tourism.gov.bt"
+            },
+            emergency: { Police: "113", Ambulance: "112", "Fire": "110", "TCB Helpline": "+975-2-323251" },
+            visa: {
+                type: "Bhutan Visa (Pre-arranged through licensed tour operator)",
+                duration: "As per itinerary",
+                cost: "USD 100/day (Sustainable Development Fee) + Visa fee USD 40",
+                requirements: "Mandatory licensed tour operator, 3-day minimum stay, Valid passport, Clearance permit, Indian/Bangladeshi nationals can enter without visa with valid ID",
+                processing: "3-5 Business Days after booking",
+                extension: "Apply via tour operator"
+            }
+        },
+        seoul: {
+            name: "Seoul - South Korea",
+            flag: "🇰🇷",
+            tagline: "Dynamic Korea",
+            description: "Seoul is a dazzling city where ancient palaces stand alongside cutting-edge skyscrapers, traditional markets meet world-class fashion districts, and K-pop culture thrives alongside centuries-old traditions. South Korea's capital is one of Asia's most vibrant and fascinating cities.",
+            bestTime: "April - June (Spring/Cherry Blossom), September - November (Fall)",
+            currency: "South Korean Won (KRW)",
+            language: "Korean",
+            capital: "Seoul",
+            timezone: "UTC+9",
+            images: [
+                "https://images.unsplash.com/photo-1549699012-a2e69a4f2988?w=800&q=80",
+                "https://images.unsplash.com/photo-1517154421773-0529f29ea451?w=400&q=80",
+                "https://images.unsplash.com/photo-1540560562940-62ab7c5f6f6c?w=400&q=80",
+                "https://images.unsplash.com/photo-1531168082932-1a2a90b6c7db?w=400&q=80",
+                "https://images.unsplash.com/photo-1578898885853-cf5c9ad68438?w=400&q=80"
+            ],
+            placesToVisit: ["Gyeongbokgung Palace", "Bukchon Hanok Village", "Myeongdong Shopping District", "N Seoul Tower (Namsan)", "Insadong Cultural Street", "DMZ Tour (Korean Demilitarized Zone)", "Hongdae (University Area)", "Gangnam District", "Dongdaemun Design Plaza (DDP)", "Lotte World & Theme Park"],
+            activities: ["K-Pop Music Studio Tour", "Hanbok (Traditional Dress) Wearing", "Cooking Class (Korean BBQ, Kimchi)", "DMZ Border Zone Tour", "Night Cruise on Han River", "Nanta Show (Performance)", "Skin Care Shopping in Myeongdong", "Jjimjilbang (Korean Spa) Experience", "Cycling along Han River", "K-Drama Location Tours"],
+            markets: ["Namdaemun Market (Largest in Korea)", "Dongdaemun Fashion Market", "Gwangjang Market (Street Food)", "Myeongdong Street Market", "Insadong Antique Market", "Hongdae Flea Market", "Noryangjin Fish Market"],
+            routes: [
+                { city: "Historic Seoul", duration: "2 Days", desc: "Gyeongbokgung Palace, Bukchon Hanok Village, Insadong, Changdeokgung" },
+                { city: "Modern Seoul", duration: "2 Days", desc: "Myeongdong, Gangnam, DDP, N Seoul Tower, Hongdae nightlife" },
+                { city: "DMZ Tour", duration: "1 Day", desc: "Joint Security Area, Third Tunnel, Dora Observatory, Dorasan Station" },
+                { city: "Day Trips", duration: "1 Day", desc: "Suwon Hwaseong Fortress, Everland Theme Park, or Nami Island" }
+            ],
+            authority: {
+                name: "Korea Tourism Organization (KTO) & Seoul Tourism Organization",
+                address: "40 Cheonggyecheon-ro, Jung-gu, Seoul 04520, Republic of Korea",
+                phone: "+82 2-729-9600 (KTO) | 1330 (Tourist Hotline)",
+                website: "www.visitkorea.or.kr | www.visitseoul.net",
+                email: "visitkorea@knto.or.kr"
+            },
+            emergency: { Police: "112", Ambulance: "119", "Tourist Helpline": "1330 (24hrs multilingual)", "Fire": "119" },
+            visa: {
+                type: "Korea Electronic Travel Authorization (K-ETA) or Visa",
+                duration: "30 Days (K-ETA) / Up to 90 Days (Visa)",
+                cost: "K-ETA: KRW 10,000 (~₹600) | Visa: USD 60 (~₹5,000)",
+                requirements: "Valid Passport, K-ETA online application, Return ticket, Hotel booking, Financial proof",
+                processing: "K-ETA: 72 hours | Visa: 5-7 working days",
+                extension: "Extension available at Immigration Office"
+            }
+        }
+    };
+
+    // Generic template for destinations without full data
+    function getGenericData(destKey) {
+        const generics = {
+            indonesia: { name: "Indonesia - Bali", flag: "🇮🇩", tagline: "Island of the Gods", description: "Bali, the Island of Gods, is Indonesia's most famous island. With rice terraces, Hindu temples, volcanic mountains, artisan villages, and some of the world's best beaches, Bali captivates every type of traveler.", bestTime: "April - October", currency: "Indonesian Rupiah (IDR)", language: "Bahasa Indonesia, Balinese", capital: "Denpasar (Bali)", timezone: "UTC+8", images: ["https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80","https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=400&q=80","https://images.unsplash.com/photo-1544979590-37e9b47eb705?w=400&q=80","https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80","https://images.unsplash.com/photo-1519046904884-53103b34b206?w=400&q=80"], placesToVisit: ["Uluwatu Temple (Cliff-top)", "Tanah Lot Temple", "Ubud Rice Terraces (Tegalalang)", "Mount Batur Sunrise Trek", "Kuta & Seminyak Beaches", "Nusa Penida Island", "Monkey Forest, Ubud", "Sacred Water Temple (Pura Tirta Empul)", "Bali Swing", "Goa Gajah (Elephant Cave)"], activities: ["Surfing at Kuta Beach", "Rice Terrace Walk, Ubud", "Sunrise Trek on Mt. Batur", "Balinese Cooking Class", "Traditional Dance Show", "Temple Hopping", "White-water Rafting, Ayung River", "Snorkeling at Nusa Penida", "Yoga Retreat in Ubud", "ATV Quad Biking"], markets: ["Ubud Traditional Art Market", "Kuta Art Market", "Sukawati Art Market", "Seminyak Village Mall", "Sanur Night Market"], routes: [{city:"Denpasar / Kuta",duration:"2 Days",desc:"Arrive, Kuta Beach, Tanah Lot, Seminyak dining"},{city:"Ubud",duration:"2 Days",desc:"Rice terraces, Monkey Forest, Palace, cooking class"},{city:"North Bali",duration:"1 Day",desc:"Mount Batur, hot springs, Coffee Plantation"},{city:"Uluwatu",duration:"2 Days",desc:"Clifftop temple, Kecak dance, Nusa Penida island trip"}], authority: {name:"Bali Tourism Board / Indonesia Tourism Ministry",address:"Jl. S. Parman, Renon, Denpasar, Bali 80235, Indonesia",phone:"+62 361 222387",website:"www.indonesia.travel",email:"info@indonesia.travel"}, emergency: {Police:"110",Ambulance:"118","Tourist Police":"+62 361 224111","Fire":"113"}, visa: {type:"Visa on Arrival / e-VOA",duration:"30 Days (extendable 30 more)",cost:"IDR 500,000 (~₹2,500)",requirements:"Valid Passport, Return Ticket, Sufficient Funds, Hotel Booking",processing:"On Arrival - 15 minutes",extension:"Available once, at Kantor Imigrasi"} },
+            newzealand: { name: "New Zealand", flag: "🇳🇿", tagline: "100% Pure New Zealand", description: "New Zealand is a land of unparalleled natural beauty - fiords, glaciers, volcanic plateaus, beaches, and lush rainforests all within a relatively small country. The birthplace of adventure tourism, NZ offers bungee jumping, skydiving, hiking, and breathtaking Lord of the Rings landscapes.", bestTime: "December - February (Summer)", currency: "New Zealand Dollar (NZD)", language: "English, Māori", capital: "Wellington", timezone: "UTC+12", images: ["https://images.unsplash.com/photo-1507699622108-4be3abd695ad?w=800&q=80","https://images.unsplash.com/photo-1469521669194-babb45599def?w=400&q=80","https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=400&q=80","https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=400&q=80","https://images.unsplash.com/photo-1577086664693-894d8405ef35?w=400&q=80"], placesToVisit: ["Milford Sound, Fiordland", "Queenstown - Adventure Capital", "Tongariro Alpine Crossing", "Bay of Islands", "Franz Josef Glacier", "Hobbiton (LOTR Film Set)", "Abel Tasman National Park", "Rotorua Geothermal", "Auckland Sky Tower", "Mount Cook National Park"], activities: ["Bungee Jumping at Queenstown", "Skydiving over Lake Taupo", "Milford Sound Cruise", "Hobbiton Movie Set Tour", "Heli-skiing on Glaciers", "White-water Rafting", "Tongariro Alpine Crossing Hike", "Glow Worm Cave Tour (Waitomo)", "Whale Watching (Kaikōura)", "Māori Cultural Experience"], markets: ["Auckland Night Market", "Wellington Underground Market", "Christchurch Restart Mall", "Otago Farmers' Market, Dunedin"], routes: [{city:"Auckland",duration:"2 Days",desc:"Sky Tower, Waitemata Harbour, Viaduct, Ferry to Waiheke Island"},{city:"Rotorua",duration:"2 Days",desc:"Geysers, Māori culture, Hobbiton, Wai-O-Tapu thermal"},{city:"Queenstown",duration:"3 Days",desc:"Bungee, skydive, Milford Sound, Remarkables skiing"},{city:"South Island Road Trip",duration:"3 Days",desc:"Franz Josef Glacier, Fox Glacier, Mt Cook, Aoraki"}], authority: {name:"Tourism New Zealand",address:"Level 4, 3 Ferncroft Street, Grafton, Auckland 1010, NZ",phone:"+64 9 914 4477",website:"www.newzealand.com",email:"info@tnz.govt.nz"}, emergency: {Police:"111",Ambulance:"111","Mountain Rescue":"111 (ask for Police)","Fire":"111"}, visa: {type:"New Zealand Visitor Visa",duration:"Up to 9 Months",cost:"NZD 211 (~₹10,500)",requirements:"Valid Passport, Online application (INZ website), Sufficient funds, Return ticket, Character & health requirements",processing:"20-25 Working Days",extension:"Apply for variation of conditions"} },
+            swissalps: { name: "Swiss Alps", flag: "⛰️", tagline: "Alpine Majesty", description: "The Swiss Alps represent Europe's most spectacular mountain landscape. Home to the iconic Matterhorn, Jungfraujoch (Top of Europe), Glacier Express, and world-class ski resorts, the Swiss Alps offer year-round alpine adventures in a breathtaking setting.", bestTime: "December - March (Skiing), June - September (Hiking)", currency: "Swiss Franc (CHF)", language: "German, French, Italian", capital: "Bern (National)", timezone: "UTC+1", images: ["https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80","https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400&q=80","https://images.unsplash.com/photo-1578589318433-39b5de440c3f?w=400&q=80","https://images.unsplash.com/photo-1524397057410-1e775ed476f3?w=400&q=80","https://images.unsplash.com/photo-1472396961693-142e6e269027?w=400&q=80"], placesToVisit: ["Jungfraujoch - 3,454m altitude", "Matterhorn Peak (4,478m), Zermatt", "Glacier Express Route", "Aletsch Glacier - UNESCO Site", "Grindelwald & First Cliff Walk", "Schilthorn (Piz Gloria)", "Bernese Oberland", "St. Moritz Resort", "Davos & Klosters", "Titlis Glacier, Engelberg"], activities: ["Skiing at Zermatt", "Jungfraujoch Cogwheel Train", "Glacier Express Rail Journey", "Paragliding over Alps", "Snowshoeing", "Tobogganing (Sledding)", "Alpine Hiking Trails", "Ice Cave Exploration", "Fondue & Raclette Dinner", "Heliski Experience"], markets: ["Zermatt Village Shops", "Grindelwald Craft Shops", "St. Moritz Boutiques", "Interlaken Höheweg Shops"], routes: [{city:"Interlaken",duration:"2 Days",desc:"Jungfraujoch trip, First Cliff Walk, paragliding"},{city:"Zermatt",duration:"2 Days",desc:"Matterhorn viewing, Klein Matterhorn, Glacier Paradise"},{city:"Engelberg",duration:"1 Day",desc:"Mt. Titlis, glacier walk, rotating cable car"},{city:"St. Moritz",duration:"2 Days",desc:"Luxury skiing, frozen lake activities, gourmet dining"}], authority: {name:"Switzerland Tourism - Alpine Division",address:"Tödistrasse 7, 8002 Zurich, Switzerland",phone:"+41 800 100 200 30",website:"www.myswitzerland.com",email:"alps@switzerland.com"}, emergency: {Police:"117",Ambulance:"144","Mountain Rescue (Rega)":"1414","Fire":"118"}, visa: {type:"Schengen Visa",duration:"Up to 90 Days",cost:"~₹7,000 (€80)",requirements:"Valid Passport, Bank Statements, Travel Insurance, Hotel Booking",processing:"15 Working Days",extension:"Must exit Schengen"} },
+            banff: { name: "Banff - Canada", flag: "🇨🇦", tagline: "Rocky Mountain Paradise", description: "Banff National Park in Alberta is Canada's crown jewel - a UNESCO World Heritage site of turquoise glacial lakes, soaring Rocky Mountain peaks, abundant wildlife, and charming alpine towns. Lake Louise and Moraine Lake are among the world's most photographed places.", bestTime: "June - September, December - March", currency: "Canadian Dollar (CAD)", language: "English, French", capital: "Ottawa (National) / Edmonton (Alberta)", timezone: "UTC-7 (MST)", images: ["https://images.unsplash.com/photo-1561134643-668f9057cce4?w=800&q=80","https://images.unsplash.com/photo-1502791451862-7bd8c1df43a7?w=400&q=80","https://images.unsplash.com/photo-1489718678823-b37d9ef32e80?w=400&q=80","https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80","https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&q=80"], placesToVisit: ["Lake Louise - Turquoise Jewel", "Moraine Lake - Valley of Ten Peaks", "Banff Townsite", "Icefields Parkway Drive", "Columbia Icefield & Athabasca Glacier", "Johnston Canyon", "Bow Valley Parkway", "Jasper National Park", "Sulphur Mountain Gondola", "Cave and Basin National Historic Site"], activities: ["Canoeing on Lake Louise", "Skiing at Banff Sunshine", "Wildlife Safari (Bears, Elk, Moose)", "Columbia Icefield Skywalk", "Hiking Fairview Mountain", "Ice Skating on Lake Louise (Winter)", "White-water Rafting, Bow River", "Stargazing (Dark Sky Preserve)", "Snowshoeing", "Helicopter Glacier Tours"], markets: ["Banff Avenue Shops", "Jasper Downtown Shops", "Calgary Farmers' Market", "Canmore Market"], routes: [{city:"Calgary",duration:"1 Day",desc:"Arrive Calgary, Stampede (July), Heritage Park, city tour"},{city:"Banff Townsite",duration:"2 Days",desc:"Sulphur Mountain, Cave & Basin, Johnston Canyon, spa"},{city:"Lake Louise & Moraine Lake",duration:"2 Days",desc:"Canoeing, hiking, Victoria Glacier views, Fairview lookout"},{city:"Icefields Parkway",duration:"1 Day",desc:"Drive the world's most scenic road to Jasper, Columbia Icefield"}], authority: {name:"Parks Canada - Banff National Park",address:"224 Banff Avenue, Banff, AB T1L 1K2, Canada",phone:"+1 403-762-1550",website:"www.pc.gc.ca/banff | www.banfflakelouise.com",email:"banff.info@pc.gc.ca"}, emergency: {Police:"911",Ambulance:"911","Parks Canada Emergency":"403-762-4506","Fire":"911"}, visa: {type:"Canada Visitor Visa (TRV) or eTA",duration:"Up to 6 Months",cost:"CAD 100 (~₹6,000)",requirements:"Valid Passport, Visa application form, Photos, Bank Statements, Ties to home country, Return ticket",processing:"14-30 Days",extension:"Apply for extension online before expiry"} },
+            russia: { name: "Russia", flag: "🇷🇺", tagline: "From Red Square to Siberia", description: "Russia is the world's largest country, spanning 11 time zones and offering extraordinary diversity. From Moscow's iconic Red Square and the Kremlin to St. Petersburg's imperial grandeur, the Golden Ring cities, and the pristine Baikal Lake, Russia is a destination unlike any other.", bestTime: "May - September", currency: "Russian Ruble (RUB)", language: "Russian", capital: "Moscow", timezone: "UTC+3 (Moscow)", images: ["https://images.unsplash.com/photo-1513326738677-b964603b136d?w=800&q=80","https://images.unsplash.com/photo-1520106212299-d99c443e4568?w=400&q=80","https://images.unsplash.com/photo-1548286978-f218023f8d18?w=400&q=80","https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?w=400&q=80","https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=400&q=80"], placesToVisit: ["Red Square & Kremlin, Moscow", "St. Basil's Cathedral", "The Hermitage Museum, St. Petersburg", "Palace Square, St. Petersburg", "Trans-Siberian Railway", "Lake Baikal", "Peterhof Palace Gardens", "Catherine Palace, Tsarskoye Selo", "Bolshoi Theatre, Moscow", "Novgorod Kremlin"], activities: ["Kremlin & Red Square Tour", "Hermitage Museum Visit", "Trans-Siberian Railway Journey", "Lake Baikal Ice Trek (Winter)", "Bolshoi Ballet Performance", "Russian Banya (Sauna) Experience", "Fabergé Egg Museum Visit", "Russian Cooking Class (Borscht, Blini)", "Night Walk along Nevsky Prospekt", "Midnight Sun experience (St. Pete's)"], markets: ["GUM Department Store, Moscow", "Izmailovsky Market (Vernissage)", "Apraksin Dvor Market, St. Petersburg", "Arbat Street Market, Moscow"], routes: [{city:"Moscow",duration:"3 Days",desc:"Red Square, Kremlin, Bolshoi, Metro tour, Gorky Park"},{city:"Golden Ring",duration:"2 Days",desc:"Sergiev Posad, Suzdal, Vladimir ancient cities"},{city:"St. Petersburg",duration:"3 Days",desc:"Hermitage, Peterhof, Nevsky Prospekt, White Nights"}], authority: {name:"Russia's Federal Tourism Agency (Rostourism)",address:"11 Voznesensky Pereulok, Moscow 125993, Russia",phone:"+7 495 607-69-52",website:"www.russiatourism.ru",email:"info@russiatourism.ru"}, emergency: {Police:"102",Ambulance:"103","Emergency":"112","Fire":"101"}, visa: {type:"Russia Tourist Visa",duration:"30 Days (Single/Double/Multiple)",cost:"~₹5,000 - ₹8,000",requirements:"Valid Passport, Visa Application form, Photos, Tourist Voucher from Russian Hotel, Travel Insurance",processing:"5-10 Business Days",extension:"Apply through Federal Migration Service"} },
+            europe: { name: "Europe - Multi Country", flag: "🇪🇺", tagline: "Continent of Wonders", description: "Europe is a continent of extraordinary diversity packed into a relatively small area. A European tour can combine the romance of Paris, history of Rome, art of Florence, canals of Amsterdam, fairy-tale castles of Germany, and beaches of Croatia - all in one unforgettable journey.", bestTime: "April - October", currency: "Euro (EUR) for most countries", language: "Multiple languages - English widely understood", capital: "Multiple capitals", timezone: "UTC+1 to UTC+3", images: ["https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=800&q=80","https://images.unsplash.com/photo-1520986606214-8b456906c813?w=400&q=80","https://images.unsplash.com/photo-1534430480872-3498386e7856?w=400&q=80","https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=400&q=80","https://images.unsplash.com/photo-1491557345352-5929e343eb89?w=400&q=80"], placesToVisit: ["Paris - Eiffel Tower", "Rome - Colosseum", "Barcelona - Sagrada Familia", "Amsterdam - Canal Houses", "Prague - Old Town Square", "Vienna - Schönbrunn Palace", "Santorini - Greek Islands", "Cinque Terre, Italy", "Dubrovnik, Croatia", "Neuschwanstein Castle, Germany"], activities: ["Eurostar/Rail Pass Multi-Country Travel", "Rhine River Cruise", "Flamenco Show, Barcelona", "Gondola Ride, Venice", "Northern Lights (Winter Scandinavia)", "Swiss Alps Skiing", "Greek Island Hopping", "Beer Festival, Munich", "Chocolate Factory, Belgium", "Tuscany Wine Tasting"], markets: ["Portobello Market, London", "Les Puces de Paris", "Naschmarkt, Vienna", "La Boqueria, Barcelona", "Christmas Markets (December across Europe)"], routes: [{city:"London → Paris",duration:"2+2 Days",desc:"Eurostar Channel Tunnel, Big Ben to Eiffel Tower"},{city:"Paris → Rome",duration:"2 Days",desc:"Train through French Riviera to Eternal City"},{city:"Rome → Venice → Florence",duration:"4 Days",desc:"Italian Triangle - art, gondolas, and food"},{city:"Vienna → Prague → Amsterdam",duration:"5 Days",desc:"Central European grand tour by rail"}], authority: {name:"European Travel Commission (ETC)",address:"Rue du Marché aux Herbes 61, 1000 Brussels, Belgium",phone:"+32 2 548 90 00",website:"www.visiteurope.com",email:"info@visiteurope.com"}, emergency: {Police:"112","Ambulance":"112","Fire":"112","Pan-European":"112 works everywhere"}, visa: {type:"Schengen Visa (Type C)",duration:"Up to 90 Days in 180-day period",cost:"~₹7,000 (€80)",requirements:"Valid Passport, Travel Insurance, Bank Statements, Return Ticket, Hotel Bookings, ITR",processing:"15 Working Days",extension:"Must exit Schengen zone after 90 days"} },
+            philippines: { name: "Philippines", flag: "🇵🇭", tagline: "Pearl of the Orient", description: "The Philippines is an archipelago of over 7,600 islands boasting some of the world's most stunning beaches, world-class dive sites, unique chocolate hills, and warm, hospitable people. Palawan has been consistently voted the world's best island.", bestTime: "November - May", currency: "Philippine Peso (PHP)", language: "Filipino (Tagalog), English", capital: "Manila", timezone: "UTC+8", images: ["https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=800&q=80","https://images.unsplash.com/photo-1559524029-c24b7f294f02?w=400&q=80","https://images.unsplash.com/photo-1588891557811-5b30af43e9db?w=400&q=80","https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?w=400&q=80","https://images.unsplash.com/photo-1596464716127-f2a82984de30?w=400&q=80"], placesToVisit: ["Palawan - El Nido & Coron", "Boracay - White Beach", "Chocolate Hills, Bohol", "Tubbataha Reef National Park", "Intramuros, Manila", "Siargao Island (Surfing)", "Batanes Islands", "Mayon Volcano, Albay", "Vigan Heritage City", "Rice Terraces of Banaue"], activities: ["Island Hopping in El Nido", "Scuba Diving at Tubbataha", "Surfing at Siargao", "Tarsier Sanctuary Visit, Bohol", "Whale Shark Interaction, Donsol", "Canyoneering in Cebu (Kawasan Falls)", "Zip-lining in Davao", "Jeepney Ride in Manila", "Underground River Tour (Puerto Princesa)", "Karaoke Night (Filipino tradition)"], markets: ["Divisoria Market, Manila", "Pasalubong Center, Cebu", "Dampa Market, Manila Bay", "Carbon Market, Cebu City", "El Nido Town Market"], routes: [{city:"Manila",duration:"2 Days",desc:"Intramuros, Rizal Park, BGC, Mall of Asia, cultural shows"},{city:"Palawan",duration:"4 Days",desc:"El Nido island hopping, Coron wreck diving, underground river"},{city:"Boracay",duration:"3 Days",desc:"White Beach, parasailing, cliff jumping, sunset sailing"}], authority: {name:"Department of Tourism Philippines (DOT)",address:"351 Senator Gil Puyat Avenue, Makati City, Metro Manila 1200",phone:"+63 2 8459 5200 to 30",website:"www.tourism.gov.ph",email:"communications@tourism.gov.ph"}, emergency: {Police:"117",Ambulance:"117","Tourist Police Hotline":"+63 2 5250-6107","Fire":"911"}, visa: {type:"Visa-Free for Indians (Recently Updated - Check Current Policy)",duration:"30 Days",cost:"Check current status",requirements:"Valid Passport, Return Ticket, Hotel Booking, Sufficient Funds",processing:"On Arrival",extension:"Available at Bureau of Immigration"} },
+            cambodia: { name: "Cambodia", flag: "🇰🇭", tagline: "Kingdom of Wonder", description: "Cambodia is home to the magnificent Angkor Wat - the world's largest religious monument - along with a rich and resilient culture, French colonial architecture in Phnom Penh, and pristine beaches on the southern coast. Cambodia's warmth and wonder are truly captivating.", bestTime: "November - April", currency: "Cambodian Riel (KHR) / USD widely accepted", language: "Khmer, English (tourist areas)", capital: "Phnom Penh", timezone: "UTC+7", images: ["https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=800&q=80","https://images.unsplash.com/photo-1578469645742-46cae010e5d4?w=400&q=80","https://images.unsplash.com/photo-1569880153113-76e33fc52d5f?w=400&q=80","https://images.unsplash.com/photo-1583417267826-aebc4d1542e1?w=400&q=80","https://images.unsplash.com/photo-1548013146-72479768bada?w=400&q=80"], placesToVisit: ["Angkor Wat (UNESCO World Heritage)", "Bayon Temple - 216 Smiling Faces", "Ta Prohm (Tomb Raider Temple)", "Phnom Penh Royal Palace", "Tuol Sleng Genocide Museum", "Tonle Sap Lake", "Sihanoukville Beaches", "Kep & Kampot", "Preah Vihear Temple", "Banteay Srei Citadel"], activities: ["Sunrise at Angkor Wat", "Hot Air Balloon over Angkor", "Cooking Class (Amok, Lok Lak)", "Tuk-Tuk Temple Tour", "Tonle Sap Floating Village Tour", "Killing Fields & History Tour", "Kayaking in Kampot", "Ziplining in Mondulkiri", "Apsara Dance Performance", "Cycling through Angkor Park"], markets: ["Phsar Thmei Market, Phnom Penh", "Angkor Night Market, Siem Reap", "Old Market (Phsar Chas), Siem Reap", "Russian Market, Phnom Penh", "Sisowath Quay Market"], routes: [{city:"Phnom Penh",duration:"2 Days",desc:"Royal Palace, Silver Pagoda, Killing Fields, waterfront"},{city:"Siem Reap",duration:"3 Days",desc:"Angkor Wat, Bayon, Ta Prohm, Banteay Srei, night market"},{city:"Coastal Cambodia",duration:"2 Days",desc:"Sihanoukville, islands, Kep crab market, Kampot"}], authority: {name:"Cambodia Ministry of Tourism",address:"3 Preah Monivong Boulevard, Sangkat Phsar Thmey, Khan Daun Penh, Phnom Penh, Cambodia",phone:"+855 23 882 485",website:"www.tourismcambodia.com",email:"info@tourismcambodia.com"}, emergency: {Police:"117",Ambulance:"119","Tourist Assistance":"012 969 991","Fire":"118"}, visa: {type:"e-Visa / Visa on Arrival",duration:"30 Days",cost:"USD 30 (Tourist e-Visa)",requirements:"Valid Passport (6 months), Photo, Return ticket, Hotel booking",processing:"e-Visa: 3 business days | On Arrival: immediate",extension:"30-day extension available at Immigration"} },
+            turkey: { name: "Turkey", flag: "🇹🇷", tagline: "Where East Meets West", description: "Turkey straddles two continents - Europe and Asia - offering an extraordinary blend of cultures, history, and landscapes. From the fairy chimneys of Cappadocia to the stunning beaches of Antalya, the Blue Mosque of Istanbul, and the white travertine terraces of Pamukkale, Turkey is magnificent.", bestTime: "April - June, September - November", currency: "Turkish Lira (TRY)", language: "Turkish", capital: "Ankara", timezone: "UTC+3 (TRT)", images: ["https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=800&q=80","https://images.unsplash.com/photo-1555993539-1732b0258235?w=400&q=80","https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?w=400&q=80","https://images.unsplash.com/photo-1527838832700-5059252407fa?w=400&q=80","https://images.unsplash.com/photo-1562979314-461c5b5cde3e?w=400&q=80"], placesToVisit: ["Hagia Sophia, Istanbul", "Blue Mosque (Sultan Ahmed)", "Topkapi Palace", "Cappadocia - Fairy Chimneys", "Pamukkale Thermal Pools", "Ephesus Ancient City", "Bodrum & Turkish Riviera", "Grand Bazaar, Istanbul", "Bosphorus Strait", "Mount Nemrut"], activities: ["Hot Air Balloon over Cappadocia", "Bosphorus Cruise, Istanbul", "Turkish Bath (Hammam)", "Whirling Dervishes Show", "Ephesus Guided Tour", "Paragliding at Ölüdeniz", "Turkish Cooking Class", "Gulet Cruise along Aegean", "Cave Hotel Stay in Cappadocia", "Bazaar Shopping"], markets: ["Grand Bazaar, Istanbul (4,000+ shops)", "Spice Bazaar (Egyptian Bazaar)", "Arasta Bazaar, Istanbul", "Kemeraltı Market, Izmir", "Bodrum Market"], routes: [{city:"Istanbul",duration:"3 Days",desc:"Hagia Sophia, Blue Mosque, Topkapi, Bosphorus cruise, Grand Bazaar"},{city:"Cappadocia",duration:"2 Days",desc:"Hot air balloon, Göreme Open Air Museum, underground cities"},{city:"Ephesus & Pamukkale",duration:"2 Days",desc:"Ancient city of Ephesus, Pamukkale thermal terraces"}], authority: {name:"Turkish Culture and Tourism Ministry / Go Türkiye",address:"İsmet İnönü Bulvarı No:5, 06100 Emek, Ankara, Turkey",phone:"+90 312 212 83 00",website:"www.goturkey.com",email:"info@goturkey.com"}, emergency: {Police:"155",Ambulance:"112","Tourist Police":"0212 527 45 03","Fire":"110"}, visa: {type:"e-Visa",duration:"30 Days",cost:"USD 50 (~₹4,000)",requirements:"Valid Passport, Credit/Debit Card for payment, Return ticket, Hotel booking",processing:"Online - few minutes",extension:"Extension possible at local Police HQ"} },
+            greece: { name: "Greece", flag: "🇬🇷", tagline: "Cradle of Civilization", description: "Greece is the birthplace of democracy, philosophy, and the Olympic Games. With iconic white-washed villages perched on volcanic cliffs in Santorini, the ancient Acropolis in Athens, crystal-clear waters of Crete, and hundreds of idyllic islands, Greece is eternally magnificent.", bestTime: "April - June, September - October", currency: "Euro (EUR)", language: "Greek", capital: "Athens", timezone: "UTC+2 (EET)", images: ["https://images.unsplash.com/photo-1555993539-1732b0258235?w=800&q=80","https://images.unsplash.com/photo-1533105079780-92b9be482077?w=400&q=80","https://images.unsplash.com/photo-1571406382418-f0e618bfeef9?w=400&q=80","https://images.unsplash.com/photo-1469796466635-455ede028aca?w=400&q=80","https://images.unsplash.com/photo-1515659829315-9c4e5afa1c72?w=400&q=80"], placesToVisit: ["Acropolis & Parthenon, Athens", "Santorini - Oia Village", "Mykonos Island", "Delphi Archaeological Site", "Meteora Monasteries", "Crete - Knossos Palace", "Rhodes Old Town", "Corfu Island", "Cape Sounion Temple of Poseidon", "Olympia - Birthplace of Olympics"], activities: ["Sunset at Oia, Santorini", "Acropolis Museum Tour", "Greek Island Hopping by Ferry", "Sailing the Aegean Sea", "Olive Oil Tasting", "Greek Mythology Tours", "Snorkeling in Aegean", "Cooking Class (Moussaka, Spanakopita)", "Wine Tasting in Nemea", "Cliff Diving at Mykonos"], markets: ["Monastiraki Flea Market, Athens", "Athens Central Market", "Thera (Fira) Market, Santorini", "Mykonos Town Boutiques", "Crete Local Food Markets"], routes: [{city:"Athens",duration:"3 Days",desc:"Acropolis, Plaka, Ancient Agora, National Museum, Cape Sounion"},{city:"Santorini",duration:"3 Days",desc:"Oia sunset, volcano tour, black sand beach, wine tasting"},{city:"Mykonos",duration:"2 Days",desc:"Little Venice, windmills, beaches, nightlife, Delos day trip"}], authority: {name:"Greek National Tourism Organisation (GNTO)",address:"7 Tsocha Street, GR-115 21 Athens, Greece",phone:"+30 210 8707 000",website:"www.visitgreece.gr",email:"info@gnto.gr"}, emergency: {Police:"100",Ambulance:"166","Tourist Police":"171","Fire":"199"}, visa: {type:"Schengen Visa (Type C)",duration:"Up to 90 Days",cost:"~₹7,000 (€80)",requirements:"Valid Passport, Photos, Bank Statements, Travel Insurance, Hotel Booking, Return Ticket",processing:"15 Working Days",extension:"Must exit Schengen"} },
+            egypt: { name: "Egypt", flag: "🇪🇬", tagline: "Land of Pharaohs", description: "Egypt is one of humanity's most ancient civilizations, home to the last surviving Wonder of the Ancient World - the Great Pyramid of Giza. Along the Nile River, millennia of history unfold through pharaonic temples, royal tombs, and legendary monuments that continue to awe the world.", bestTime: "October - April", currency: "Egyptian Pound (EGP)", language: "Arabic, English (tourist areas)", capital: "Cairo", timezone: "UTC+2", images: ["https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?w=800&q=80","https://images.unsplash.com/photo-1568322445389-f64ac2515020?w=400&q=80","https://images.unsplash.com/photo-1549880338-65ddcdfd017b?w=400&q=80","https://images.unsplash.com/photo-1559589689-577aabd1db4f?w=400&q=80","https://images.unsplash.com/photo-1562883676-8c7feb83f09b?w=400&q=80"], placesToVisit: ["Pyramids of Giza & Sphinx", "Egyptian Museum, Cairo", "Valley of the Kings, Luxor", "Karnak Temple", "Abu Simbel Temples", "Luxor Temple", "Red Sea - Hurghada", "Khan el-Khalili Bazaar", "Aswan - High Dam & Philae Temple", "Alexandria - Bibliotheca Alexandrina"], activities: ["Camel Ride at Pyramids", "Nile River Cruise (Luxor-Aswan)", "Sound & Light Show at Pyramids", "Scuba Diving in Red Sea", "Hot Air Balloon, Luxor", "Nubian Village Visit, Aswan", "Cooking Class (Egyptian Cuisine)", "Egyptian Museum Guided Tour", "Felucca Boat Ride, Aswan", "Khan el-Khalili Shopping"], markets: ["Khan el-Khalili Bazaar, Cairo", "Aswan Souk", "Luxor Souk", "Cairo Gold Market", "Red Sea Resort Shops"], routes: [{city:"Cairo",duration:"3 Days",desc:"Pyramids, Sphinx, Egyptian Museum, Khan Bazaar, Islamic Cairo"},{city:"Luxor",duration:"2 Days",desc:"Valley of Kings, Karnak Temple, Luxor Temple, hot air balloon"},{city:"Aswan & Abu Simbel",duration:"2 Days",desc:"High Dam, Philae Temple, Nubian Village, Abu Simbel temples"}], authority: {name:"Egyptian Tourism Authority (ETA)",address:"Misr Travel Tower, Abbasiya Square, Cairo, Egypt",phone:"+20 2 2682 8000",website:"www.egypt.travel",email:"info@egypt.travel"}, emergency: {Police:"122",Ambulance:"123","Tourist Police":"126","Fire":"180"}, visa: {type:"e-Visa / Visa on Arrival",duration:"30 Days",cost:"USD 25 (~₹2,000)",requirements:"Valid Passport, Return ticket, Hotel booking, Sufficient funds",processing:"Online (e-Visa): instant | On Arrival: at airport",extension:"Available at Mogamma (Tahrir Square) or Passports office"} },
+            peru: { name: "Peru - Machu Picchu", flag: "🇵🇪", tagline: "Land of the Incas", description: "Peru is home to Machu Picchu - one of the world's most iconic sites - a 15th-century Incan citadel perched dramatically in the Andes. Peru also offers the Amazon Rainforest, floating islands of Lake Titicaca, mysterious Nazca Lines, colonial Cusco, and extraordinary cuisine.", bestTime: "May - September", currency: "Peruvian Sol (PEN)", language: "Spanish, Quechua", capital: "Lima", timezone: "UTC-5", images: ["https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=800&q=80","https://images.unsplash.com/photo-1526392060635-9d6019884377?w=400&q=80","https://images.unsplash.com/photo-1541604193435-22287d32c2c4?w=400&q=80","https://images.unsplash.com/photo-1580502304784-8985b7eb7260?w=400&q=80","https://images.unsplash.com/photo-1531065208531-4036c0dba3ca?w=400&q=80"], placesToVisit: ["Machu Picchu - Inca Citadel", "Cusco - Inca Capital", "Sacred Valley of the Incas", "Lake Titicaca (World's Highest Navigable Lake)", "Nazca Lines (Aerial View)", "Amazon Rainforest, Iquitos", "Chan Chan - Adobe City", "Colca Canyon (Condor Viewing)", "Rainbow Mountain (Vinicunca)", "Lima Historic Centre"], activities: ["Inca Trail Trek to Machu Picchu", "Train Journey to Aguas Calientes", "Condor Watching at Colca Canyon", "Amazon Jungle Trek & Wildlife", "Floating Island Visit (Lake Titicaca)", "Nazca Lines Flight Tour", "Peruvian Cooking Class (Ceviche)", "Horseback Riding in Sacred Valley", "Rainbow Mountain Day Hike", "Pisco Sour Making Class"], markets: ["Pisac Market, Sacred Valley", "San Pedro Market, Cusco", "Surquillo Market, Lima", "Chinatown Market, Lima", "Artisan Markets near Machu Picchu"], routes: [{city:"Lima",duration:"2 Days",desc:"Historic Centre, Miraflores, Larco Museum, ceviche food tour"},{city:"Cusco",duration:"2 Days",desc:"Qorikancha, San Pedro Market, Cathedral, acclimatization"},{city:"Sacred Valley & Machu Picchu",duration:"3 Days",desc:"Pisac, Ollantaytambo, Aguas Calientes train, Machu Picchu"}], authority: {name:"PROMPERÚ - Commission for the Promotion of Peru",address:"Calle Uno Oeste 050, Urbanización Córpac, San Isidro, Lima 27, Peru",phone:"+51 1 616-7300",website:"www.peru.travel",email:"postmaster@promperu.gob.pe"}, emergency: {Police:"105",Ambulance:"106","Tourist Police (POLTUR)":"01 574 8000","Fire":"116"}, visa: {type:"Visa-Free for Indian Passport Holders",duration:"90 Days",cost:"FREE",requirements:"Valid Passport, Return Ticket, Hotel Booking, Proof of Funds (USD 500 minimum)",processing:"No Visa Required",extension:"Apply at Superintendencia de Migraciones"} },
+            morocco: { name: "Morocco", flag: "🇲🇦", tagline: "Kingdom of Colors", description: "Morocco is a land of vivid contrasts where ancient medinas, blue-painted cities, Sahara Desert dunes, snow-capped Atlas Mountains, and Atlantic coastlines create a mesmerizing tapestry. The ochre alleyways of Marrakech's medina and the blue streets of Chefchaouen are unforgettable.", bestTime: "March - May, September - November", currency: "Moroccan Dirham (MAD)", language: "Arabic, Berber, French", capital: "Rabat", timezone: "UTC+1 (WET)", images: ["https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80","https://images.unsplash.com/photo-1548013146-72479768bada?w=400&q=80","https://images.unsplash.com/photo-1533009524977-7f98ba5c1899?w=400&q=80","https://images.unsplash.com/photo-1576002867497-5edd43e61fae?w=400&q=80","https://images.unsplash.com/photo-1569949381669-ecf31ae8e613?w=400&q=80"], placesToVisit: ["Jemaa el-Fna Square, Marrakech", "Medina of Fes (UNESCO)", "Sahara Desert - Merzouga Dunes", "Chefchaouen - Blue City", "Hassan II Mosque, Casablanca", "Rabat Kasbah of the Udayas", "Aït Benhaddou Ksar (Game of Thrones)", "Essaouira Coastal Town", "Atlas Mountains - Toubkal Trek", "Volubilis Roman Ruins"], activities: ["Camel Trek in Sahara Desert", "Overnight Sahara Camp", "Hammam (Moroccan Bath)", "Souk Shopping in Marrakech", "Cooking Class (Tagine, Couscous)", "Fes Tannery Visit", "Atlas Mountain Trekking", "Surfing in Essaouira", "Hot Air Balloon, Marrakech", "Spice & Food Market Tour"], markets: ["Jemaa el-Fna Market, Marrakech", "Fes Medina Souk", "Chefchaouen Artisan Market", "Essaouira Souk", "Casablanca Fish Market"], routes: [{city:"Marrakech",duration:"3 Days",desc:"Medina, Jemaa el-Fna, Bahia Palace, souks, hammam"},{city:"Fes",duration:"2 Days",desc:"UNESCO Medina, tanneries, Al-Qarawiyyin University"},{city:"Sahara Desert",duration:"2 Days",desc:"Merzouga dunes, camel trek, overnight camp, sunrise"},{city:"Chefchaouen",duration:"1 Day",desc:"Blue city walk, hiking, photo opportunities"}], authority: {name:"Moroccan National Tourist Office (ONMT)",address:"31 Angle Rue Oued Fès, Avenue Al Abtal, Agdal, Rabat 10000, Morocco",phone:"+212 537 67 40 13",website:"www.visitmorocco.com",email:"communication@onmt.gov.ma"}, emergency: {Police:"19",Ambulance:"15","Gendarmerie":"177","Tourist Police":"+212 5-24-38-46-01"}, visa: {type:"Visa-Free for Indian Passport Holders",duration:"90 Days",cost:"FREE",requirements:"Valid Passport (6 months), Return ticket, Hotel booking, Sufficient funds",processing:"No visa required - stamp on arrival",extension:"Not typically extendable for tourists"} }
+        };
+        return generics[destKey] || null;
+    }
+
+    function loadDestination() {
+        const select = document.getElementById('destinationSelect');
+        const destKey = select.value;
+        if (!destKey) {
+            document.getElementById('welcomeScreen').style.display = 'block';
+            document.getElementById('dashboardContent').style.display = 'none';
+            return;
+        }
+        showLoading();
+        setTimeout(() => {
+            const data = destinationData[destKey] || getGenericData(destKey);
+            if (data) {
+                renderDashboard(data);
+                document.getElementById('welcomeScreen').style.display = 'none';
+                document.getElementById('dashboardContent').style.display = 'block';
+                window.scrollTo({ top: 400, behavior: 'smooth' });
+            }
+            hideLoading();
+        }, 800);
+    }
+
+    function selectDest(destKey) {
+        const select = document.getElementById('destinationSelect');
+        select.value = destKey;
+        loadDestination();
+    }
+
+    function renderDashboard(data) {
+        const html = `
+            <!-- Destination Header -->
+            <div class="destination-header">
+                <div class="dest-info">
+                    <div class="dest-subtitle">${data.flag} Premium Travel Guide</div>
+                    <h2>${data.name}</h2>
+                    <div style="color: var(--gold); font-size:16px; margin-bottom:10px; font-style:italic;">"${data.tagline}"</div>
+                    <p class="dest-desc">${data.description}</p>
+                </div>
+                <div class="dest-badges">
+                    <div class="badge highlight">⭐ Top Recommended</div>
+                    <div class="badge">📅 Best: ${data.bestTime}</div>
+                    <div class="badge">💱 ${data.currency}</div>
+                    <div class="badge">🗣️ ${data.language}</div>
+                    <div class="badge">🕐 ${data.timezone}</div>
+                </div>
+            </div>
+
+            <!-- Image Gallery -->
+            <div class="gallery-section">
+                <h3 class="section-title">📸 Destination Gallery</h3>
+                <div class="image-gallery">
+                    ${data.images.slice(0,5).map((img, i) => `
+                        <div class="gallery-img">
+                            <img src="${img}" alt="${data.name} - Image ${i+1}" onerror="this.src='https://images.unsplash.com/photo-1488085061387-422e29b40080?w=800&q=80'">
+                            <div class="img-overlay">${data.name} - Photo ${i+1}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+
+            <!-- Travel Route -->
+            <div class="route-section">
+                <h3 class="section-title">🗺️ Recommended Travel Itinerary</h3>
+                <div class="route-timeline">
+                    ${data.routes.map(r => `
+                        <div class="route-step">
+                            <h4>📍 ${r.city} — ${r.duration}</h4>
+                            <p>${r.desc}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+
+            <!-- Info Cards -->
+            <div class="cards-grid">
+                <div class="info-card blue">
+                    <div class="card-icon">🏛️</div>
+                    <div class="card-title">Places to Visit</div>
+                    <div class="card-content">
+                        <ul>
+                            ${data.placesToVisit.map(p => `<li>${p}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+                <div class="info-card purple">
+                    <div class="card-icon">🎯</div>
+                    <div class="card-title">Activities & Experiences</div>
+                    <div class="card-content">
+                        <ul>
+                            ${data.activities.map(a => `<li>${a}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+                <div class="info-card orange">
+                    <div class="card-icon">🛍️</div>
+                    <div class="card-title">Markets & Shopping</div>
+                    <div class="card-content">
+                        <ul>
+                            ${data.markets.map(m => `<li>${m}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visa Section -->
+            <div class="visa-section">
+                <h3 class="section-title">📋 Visa Requirements for Indian Travelers</h3>
+                <div class="visa-grid">
+                    <div class="visa-card">
+                        <h4>Visa Type</h4>
+                        <div class="visa-value highlight">${data.visa.type}</div>
+                    </div>
+                    <div class="visa-card">
+                        <h4>Duration</h4>
+                        <div class="visa-value">${data.visa.duration}</div>
+                    </div>
+                    <div class="visa-card">
+                        <h4>Fee</h4>
+                        <div class="visa-value highlight">${data.visa.cost}</div>
+                    </div>
+                    <div class="visa-card">
+                        <h4>Processing Time</h4>
+                        <div class="visa-value">${data.visa.processing}</div>
+                    </div>
+                </div>
+                <div style="margin-top:20px; padding:15px; background:#f8f9fa; border-radius:10px; border-left:4px solid var(--accent);">
+                    <strong style="color:var(--primary)">📌 Requirements:</strong>
+                    <p style="color:#666; margin-top:5px; font-size:14px;">${data.visa.requirements}</p>
+                    ${data.visa.extension ? `<p style="color:#888; margin-top:5px; font-size:13px;"><strong>🔄 Extension:</strong> ${data.visa.extension}</p>` : ''}
+                </div>
+            </div>
+
+            <!-- Emergency Contacts -->
+            <div class="emergency-section">
+                <h3 class="section-title" style="color:white;">🚨 Emergency Contacts in ${data.name}</h3>
+                <div class="emergency-grid">
+                    ${Object.entries(data.emergency).map(([type, num]) => `
+                        <div class="emergency-card">
+                            <div class="emergency-icon">${type === 'Police' ? '👮' : type === 'Ambulance' ? '🚑' : type === 'Fire' ? '🚒' : '📞'}</div>
+                            <div class="emergency-type">${type}</div>
+                            <div class="emergency-number">${num}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+
+            <!-- Authority Section -->
+            <div class="authority-section">
+                <h3 class="section-title">🏢 Tourism Authority</h3>
+                <div class="authority-card">
+                    <div class="auth-info">
+                        <h4>🏛️ ${data.authority.name}</h4>
+                        <p><strong>📍 Address:</strong><br>${data.authority.address}</p>
+                        <p style="margin-top:10px;"><strong>📞 Phone:</strong> ${data.authority.phone}</p>
+                        <p><strong>🌐 Website:</strong> <a href="https://${data.authority.website}" target="_blank" style="color:var(--accent);">${data.authority.website}</a></p>
+                        ${data.authority.email ? `<p><strong>📧 Email:</strong> ${data.authority.email}</p>` : ''}
+                    </div>
+                    <div class="auth-info" style="background: linear-gradient(135deg, #1a1a2e, #16213e); color:white;">
+                        <h4 style="color:var(--gold);">💡 Travel Tips for ${data.name}</h4>
+                        <p style="color:rgba(255,255,255,0.8);">
+                            ✅ Always carry a copy of your passport<br><br>
+                            ✅ Purchase travel insurance before departure<br><br>
+                            ✅ Keep emergency contacts saved offline<br><br>
+                            ✅ Register with Indian Embassy upon arrival<br><br>
+                            ✅ Carry local currency for small purchases<br><br>
+                            ✅ Respect local customs and dress codes<br><br>
+                            ✅ Keep digital copies of all documents
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="cta-section">
+                <h3>✈️ Plan Your ${data.name} Holiday with Us!</h3>
+                <p>Get customized holiday packages, exclusive deals, and expert travel assistance from BOOKMYJOURNEY INDIA</p>
+                <div style="background:rgba(255,255,255,0.15); padding:15px; border-radius:10px; margin-bottom:20px; display:inline-block;">
+                    <p style="color:white; font-size:18px; font-weight:800; margin:0;">📞 +917002145340/8721078525</p>
+                    <p style="color:rgba(255,255,255,0.9); margin:5px 0 0;">+91 70021 45340 | bookmyjourney4u@gmail.com</p>
+                    <p style="color:rgba(255,255,255,0.8); font-size:12px;">Mon-Sat 9AM-8PM IST | 24/7 Emergency Support Available</p>
+                </div>
+                <br>
+                <div class="cta-buttons">
+                    <a href="#" class="cta-btn primary" onclick="showNotification('📞 Connecting you to our travel experts!'); return false;">📞 Call Us Now</a>
+                    <a href="#" class="cta-btn secondary" onclick="showNotification('💬 Opening WhatsApp chat...'); return false;">💬 WhatsApp Us</a>
+                    <a href="#" class="cta-btn secondary" onclick="showNotification('📧 Opening email client...'); return false;">📧 Email Enquiry</a>
+                    <a href="#" class="cta-btn primary" onclick="showNotification('📋 Downloading package brochure...'); return false;">📋 Get Brochure</a>
+                </div>
+            </div>
+        `;
+        document.getElementById('dashboardContent').innerHTML = html;
+    }
+
+    // Admin Functions
+    function openAdmin() {
+        const password = prompt('Enter Admin Password:');
+        if (password === 'Deek1975' || password === 'bmj@2024') {
+            document.getElementById('adminOverlay').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            populateEditDropdown();
+        } else if (password !== null) {
+            alert('❌ Incorrect Password! Access Denied.');
+        }
+    }
+
+    function closeAdmin() {
+        document.getElementById('adminOverlay').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    function switchAdminTab(tab) {
+        document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        event.target.classList.add('active');
+        document.getElementById('tab-' + tab).classList.add('active');
+    }
+
+    function populateEditDropdown() {
+        const allDests = {...destinationData};
+        const editSel = document.getElementById('editDestSelect');
+        const mediaSel = document.getElementById('mediaDestSelect');
+        editSel.innerHTML = '<option value="">-- Choose Destination --</option>';
+        mediaSel.innerHTML = '<option value="">-- Choose Destination --</option>';
+        Object.keys(allDests).forEach(key => {
+            const opt = `<option value="${key}">${allDests[key].name}</option>`;
+            editSel.innerHTML += opt;
+            mediaSel.innerHTML += opt;
+        });
+    }
+
+    function loadEditData() {
+        const key = document.getElementById('editDestSelect').value;
+        if (!key || !destinationData[key]) return;
+        const data = destinationData[key];
+        document.getElementById('editDestDesc').value = data.description;
+        document.getElementById('editDestPlaces').value = data.placesToVisit.join(', ');
+        document.getElementById('editDestActivities').value = data.activities.join(', ');
+    }
+
+    function saveEditData() {
+        const key = document.getElementById('editDestSelect').value;
+        if (!key) { alert('Please select a destination'); return; }
+        if (destinationData[key]) {
+            destinationData[key].description = document.getElementById('editDestDesc').value;
+            destinationData[key].placesToVisit = document.getElementById('editDestPlaces').value.split(',').map(s => s.trim());
+            destinationData[key].activities = document.getElementById('editDestActivities').value.split(',').map(s => s.trim());
+            showNotification('✅ Destination updated successfully!');
+        }
+    }
+
+    function addNewDestination() {
+        const name = document.getElementById('newDestName').value;
+        if (!name) { alert('Please enter destination name'); return; }
+        const destKey = name.toLowerCase().replace(/\s+/g, '').replace(/[^a-z]/g, '');
+        destinationData[destKey] = {
+            name: name,
+            flag: "🌍",
+            tagline: document.getElementById('newDestRegion').value || "Explore & Discover",
+            description: document.getElementById('newDestDesc').value || "A beautiful destination awaiting your exploration.",
+            bestTime: document.getElementById('newDestBestTime').value || "Year Round",
+            currency: document.getElementById('newDestCurrency').value || "Local Currency",
+            language: document.getElementById('newDestLang').value || "Local Language",
+            capital: name,
+            timezone: "Local Time",
+            images: document.getElementById('newDestImages').value ? document.getElementById('newDestImages').value.split(',').map(s => s.trim()) : ["https://images.unsplash.com/photo-1488085061387-422e29b40080?w=800&q=80","https://images.unsplash.com/photo-1488085061387-422e29b40080?w=400&q=80","https://images.unsplash.com/photo-1488085061387-422e29b40080?w=400&q=80","https://images.unsplash.com/photo-1488085061387-422e29b40080?w=400&q=80","https://images.unsplash.com/photo-1488085061387-422e29b40080?w=400&q=80"],
+            placesToVisit: document.getElementById('newDestPlaces').value ? document.getElementById('newDestPlaces').value.split(',').map(s => s.trim()) : ["Coming Soon"],
+            activities: document.getElementById('newDestActivities').value ? document.getElementById('newDestActivities').value.split(',').map(s => s.trim()) : ["Coming Soon"],
+            markets: ["Local Markets"],
+            routes: [{ city: name, duration: "TBD", desc: "Contact us for detailed itinerary" }],
+            authority: {
+                name: document.getElementById('newDestAuthority').value || "Local Tourism Authority",
+                address: document.getElementById('newDestAddress').value || "Contact for details",
+                phone: "+91 7002145340/8721078525",
+                website: "www.bookmyjourney.in",
+                email: "akalita@bookmyjourney.in"
+            },
+            emergency: { Police: "Emergency Number", Ambulance: "Emergency Number", "Tourist Help": "Contact Embassy" },
+            visa: {
+                type: "Check Requirements",
+                duration: "As Applicable",
+                cost: "Check Current Fees",
+                requirements: document.getElementById('newDestVisa').value || "Contact our travel experts for visa assistance",
+                processing: "Varies",
+                extension: "As per local rules"
+            }
+        };
+
+        // Add to dropdown
+        const select = document.getElementById('destinationSelect');
+        const option = document.createElement('option');
+        option.value = destKey;
+        option.text = `🌍 ${name}`;
+        select.appendChild(option);
+
+        showNotification(`✅ "${name}" added successfully!`);
+        
+        // Clear form
+        document.querySelectorAll('#tab-add input, #tab-add textarea').forEach(el => el.value = '');
+    }
+
+    function saveSettings() {
+        const marqueeText = document.getElementById('settingMarquee').value;
+        if (marqueeText) {
+            const parts = marqueeText.split('|');
+            document.getElementById('marqueeContent').innerHTML = parts.map(p => `<span>${p.trim()}</span>`).join('');
+        }
+        showNotification('✅ Settings saved successfully!');
+        closeAdmin();
+    }
+
+    function showNotification(message) {
+        const notif = document.getElementById('notification');
+        notif.textContent = message;
+        notif.style.display = 'block';
+        setTimeout(() => { notif.style.display = 'none'; }, 3000);
+    }
+
+    function showLoading() {
+        document.getElementById('loadingOverlay').style.display = 'flex';
+    }
+
+    function hideLoading() {
+        document.getElementById('loadingOverlay').style.display = 'none';
+    }
+
+    // Initialize
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            hideLoading();
+        }, 1500);
+    });
+
+    // Close admin on overlay click
+    document.getElementById('adminOverlay').addEventListener('click', function(e) {
+        if (e.target === this) closeAdmin();
+    });
+</script>
+</body>
+</html>
